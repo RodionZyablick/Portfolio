@@ -6,7 +6,9 @@
   const fire = art.querySelector('#bonfire');
   const message = art.querySelector('.blessing');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const canvas = art.querySelector('canvas');
+  const face = createCatFace(art.querySelector('#expression'),art.querySelector('#knight'));
+  const purr = createPurr(art.querySelector('#sound'));
+  const canvas = art.querySelector('#embers');
   const ctx = canvas.getContext('2d');
   const replies = [
     'Мур-р-р… Удача +1',
@@ -24,7 +26,42 @@
   }
 
   pet.hidden = fire.hidden = false;
-  pet.onclick = () => {
+  let holding = null;
+  let touchOrigin = null;
+  let lastStroke = -Infinity;
+  function stroke() {
+    face.pet();
+    purr.start();
+    lastStroke = performance.now();
+  }
+  pet.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    holding = event.pointerId;
+    touchOrigin = event.pointerType === 'touch' ? event.clientX : null;
+    pet.setPointerCapture(holding);
+    // Let a vertical touch scroll naturally before treating it as a stroke.
+    if (event.pointerType !== 'touch') stroke();
+  });
+  pet.addEventListener('pointermove', event => {
+    if (event.pointerId !== holding || !event.buttons) return;
+    if (touchOrigin !== null && Math.abs(event.clientX - touchOrigin) < 8) return;
+    touchOrigin = null;
+    if (performance.now() - lastStroke > 600) stroke();
+    else purr.extend();
+  });
+  pet.addEventListener('lostpointercapture', () => { holding = touchOrigin = null; });
+  window.addEventListener('pointermove', event => {
+    if (visible && !reduced.matches && !document.querySelector('dialog[open]')) {
+      face.look(event.clientX,event.clientY);
+    }
+  }, {passive:true});
+  window.addEventListener('pointerdown', event => {
+    if (visible && !reduced.matches) face.look(event.clientX,event.clientY);
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', face.lookAway);
+  pet.onclick = event => {
+    if (!event.detail || event.pointerType === 'touch' || performance.now()-lastStroke > 600) stroke();
+    else purr.extend();
     say(replies[pats++ % replies.length]);
     burst(0.59, 0.27, true);
   };
@@ -51,6 +88,7 @@
 
   function paint(now) {
     frame = requestAnimationFrame(paint);
+    face.draw(now);
     if (now - last < 1000 / 30) return;
     const dt = Math.min(.08, (now - last) / 1000);
     last = now;
@@ -85,8 +123,11 @@
 
   function animate() {
     cancelAnimationFrame(frame);
+    const inactive = !visible || document.hidden || document.querySelector('dialog[open]');
+    if (inactive) purr.stop();
     if (!ctx) return;
-    if (!visible || reduced.matches || document.hidden) {
+    if (inactive || reduced.matches) {
+      face.reset();
       sparks.length = 0;
       ctx.clearRect(0,0,canvas.width,canvas.height);
       return;
@@ -103,5 +144,9 @@
     animate();
   }).observe(art);
   reduced.addEventListener('change', animate);
+  const dialogs = new MutationObserver(animate);
+  document.querySelectorAll('dialog').forEach(panel => {
+    dialogs.observe(panel,{attributes:true,attributeFilter:['open']});
+  });
   document.addEventListener('visibilitychange', animate);
 })();

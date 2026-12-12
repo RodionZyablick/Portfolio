@@ -2,25 +2,27 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; img-src 'self' https://avatars.githubusercontent.com/u/209146862 https://raw.githubusercontent.com/RodionZyablick/; connect-src https://api.github.com/users/RodionZyablick/repos https://api.github.com/repos/RodionZyablick/ https://raw.githubusercontent.com/RodionZyablick/; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; img-src 'self' https://avatars.githubusercontent.com/u/209146862 https://raw.githubusercontent.com/RodionZyablick/; connect-src 'self' https://api.github.com/users/RodionZyablick/repos https://api.github.com/repos/RodionZyablick/ https://raw.githubusercontent.com/RodionZyablick/; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Портфолио Родиона. Интерактивные сайты, приложения, игры и инструменты автоматизации. Превью проектов, демо и исходный код на GitHub.">
 <meta name="theme-color" content="#0b1112">
 <title>Родион · Zyablick — портфолио разработчика</title>
-<link rel="icon" href="media/logo.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="media/logo.svg?v=6" type="image/svg+xml">
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=5">
-<link rel="stylesheet" href="base.css?v=5">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="studio.css?v=5">
-<script src="theme.js?v=5"></script>
-<script src="data.js?v=5" defer></script>
-<script src="carousel.js?v=5" defer></script>
-<script src="previews.js?v=5" defer></script>
-<script src="knight.js?v=5" defer></script>
-<script src="app.js?v=5" defer></script>
+<link rel="stylesheet" href="tokens.css?v=6">
+<link rel="stylesheet" href="base.css?v=6">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="studio.css?v=6">
+<script src="theme.js?v=6"></script>
+<script src="data.js?v=6" defer></script>
+<script src="carousel.js?v=6" defer></script>
+<script src="previews.js?v=6" defer></script>
+<script src="cat-face.js?v=6" defer></script>
+<script src="purr.js?v=6" defer></script>
+<script src="knight.js?v=6" defer></script>
+<script src="app.js?v=6" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -38,7 +40,7 @@
 <a class="skip" href="#projects">К проектам</a>
 <header class="masthead">
   <div class="wrap nav-wrap">
-    <a href="#top" class="brand"><img src="media/logo.svg?v=5" width="45" height="42" alt="">Zyablick<span>.</span></a>
+    <a href="#top" class="brand"><img src="media/logo.svg?v=6" width="45" height="42" alt="">Zyablick<span>.</span></a>
     <nav id="nav" aria-label="Основная навигация">
       <a href="#projects">Избранное</a><a href="#archive">Все проекты</a><a href="#about">Обо мне</a>
     </nav>
@@ -56,17 +58,33 @@
   <section class="hero" aria-labelledby="intro">
     <div class="wrap hero-inner">
       <div class="intro">
-        <a class="profile" href="https://github.com/RodionZyablick"><img class="avatar" src="media/avatar.jpg" alt="" width="42" height="42">@RodionZyablick <svg><use href="#diagonal"/></svg></a>
-        <h1 id="intro">Привет, я<br><span>Родион</span><em>.</em></h1>
-        <p>Создаю интерактивные сайты, приложения и&nbsp;ботов, которые берут рутину на&nbsp;себя.</p>
+        <div class="profile">
+          <a class="story" href="https://tenor.com/view/cat-flashbang-petcube-white-flash-gif-12971472902283574335" title="Мем с аватарки · одна вспышка" aria-label="Смотреть мем с аватарки, видео с одной вспышкой">
+            <img class="avatar" src="media/avatar.jpg" alt="" width="42" height="42">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+          </a>
+          <a class="handle" href="https://github.com/RodionZyablick">@RodionZyablick <svg><use href="#diagonal"/></svg></a>
+        </div>
+        <h1 id="intro">Родион<em>.</em> <span>Разработчик</span></h1>
+        <p>Создаю интерактивные сайты, приложения и&nbsp;ботов. В&nbsp;одних проектах оживляю истории, в&nbsp;других автоматизирую рутину.</p>
         <a class="btn" href="#projects">Смотреть проекты <svg class="down"><use href="#arrow"/></svg></a>
       </div>
     </div>
     <div class="art">
-      <img id="knight" width="1536" height="1024" src="media/knight-dusk.webp" alt="Белый кот в рыцарском шлеме у костра на фоне затмения" fetchpriority="high">
-      <canvas aria-hidden="true"></canvas>
+      <div class="portrait">
+        <img id="knight" width="1536" height="1024" src="media/knight-dusk.webp" alt="Белый кот в рыцарском шлеме у костра на фоне затмения" fetchpriority="high">
+        <canvas id="expression" aria-hidden="true" width="1160" height="800"></canvas>
+      </div>
+      <canvas id="embers" aria-hidden="true"></canvas>
       <button id="pet" type="button" aria-label="Погладить кота" hidden></button>
       <button id="bonfire" type="button" aria-label="Отдохнуть у костра" hidden></button>
+      <button type="button" id="sound" aria-label="Мурчание кота" aria-pressed="true" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9v6h4l5 4V5L7 9Z"/>
+          <path class="audible" d="M15.8 8.7a5 5 0 0 1 0 6.6M18.7 5.7a9 9 0 0 1 0 12.6"/>
+          <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
       <span class="blessing" role="status" aria-atomic="true"></span>
     </div>
   </section>
@@ -203,23 +221,38 @@
   </section>
   <section class="wrap" id="about" aria-labelledby="about-title">
     <div class="bio">
-      <img class="avatar" loading="lazy" src="media/avatar.jpg" width="140" height="140" alt="Аватар Родиона на GitHub">
+      <a class="story" href="https://tenor.com/view/cat-flashbang-petcube-white-flash-gif-12971472902283574335" title="Мем с аватарки · одна вспышка" aria-label="Смотреть мем с аватарки, видео с одной вспышкой">
+        <img class="avatar" loading="lazy" src="media/avatar.jpg" width="140" height="140" alt="Аватар Родиона на GitHub">
+        <svg aria-hidden="true"><use href="#play"/></svg>
+      </a>
       <div>
         <h2 id="about-title">Обо мне</h2>
         <p>Я Родион. Люблю интерфейсы, в которых можно что-нибудь покрутить руками. В «Обороте» это виниловая пластинка, в «Берсерке» — шлем и бехелит.</p>
-        <p>Ещё пишу на Python. Делаю ботов для мониторинга, инструменты для работы с голосом и видео и иногда превращаю терминал в экран для анимации.</p>
+        <p>Ещё пишу на Python. Делаю ботов для мониторинга, работаю со звуком и видео, рисую анимации в терминале. Костёр здесь — отсылка к соулслайкам, а затмение — к «Берсерку».</p>
         <a href="https://github.com/RodionZyablick" class="text-link">Мой GitHub <svg><use href="#diagonal"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="#top"><img src="media/logo.svg?v=5" alt="" width="38" height="36">Zyablick<span>.</span></a>
+  <a class="brand" href="#top"><img src="media/logo.svg?v=6" alt="" width="38" height="36">Zyablick<span>.</span></a>
   <a class="up-link" href="#top">Наверх <svg class="up"><use href="#arrow"/></svg></a>
 </footer>
 <dialog id="project" aria-labelledby="project-title">
   <div class="dialog-close"><button class="round" autofocus aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
   <div id="project-content"></div>
+</dialog>
+<dialog id="meme" aria-labelledby="meme-title" aria-describedby="meme-note">
+  <div class="meme-head">
+    <h2 id="meme-title">Кто включил светлую тему?</h2>
+    <button type="button" class="round" autofocus aria-label="Закрыть видео"><svg><use href="#close"/></svg></button>
+  </div>
+  <video src="media/avatar-story.mp4" playsinline muted controls preload="none" width="498" height="280"
+    aria-label="Кот смотрит в камеру. После вспышки он становится белым, как на аватарке."></video>
+  <div class="meme-foot">
+    <span id="meme-note">7 секунд · одна вспышка</span>
+    <a class="text-link" href="https://tenor.com/view/cat-flashbang-petcube-white-flash-gif-12971472902283574335" target="_blank" rel="noopener noreferrer">Tenor <svg><use href="#diagonal"/></svg></a>
+  </div>
 </dialog>
 </body>
 </html>
