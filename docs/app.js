@@ -3,39 +3,26 @@
 const owner = 'RodionZyablick';
 const api = 'https://api.github.com';
 const raw = 'https://raw.githubusercontent.com';
-const { repos: snapshot, curated } = window.portfolioData;
-// Refresh metadata for the reviewed catalog only. Newly public repositories
-// are not showcased before being added to the snapshot.
-const catalogNames = new Set(snapshot.map(repo => repo.name));
-function isCatalogRepo(repo) {
-  return typeof repo?.name === 'string'
-    && catalogNames.has(repo.name)
-    && typeof repo.default_branch === 'string'
-    && repo.html_url === 'https://github.com/' + owner + '/' + repo.name;
-}
+const { repos: snapshot, curated, ignore } = window.portfolioData;
 const archive = document.querySelector('#repos');
 const search = document.querySelector('#search');
 const language = document.querySelector('#language');
 const refresh = document.querySelector('#refresh');
-const status = document.querySelector('#sync-status');
+const syncStatus = document.querySelector('#sync-status');
+const more = document.querySelector('#more');
+const compact = document.querySelector('#list');
+const grid = document.querySelector('#grid');
 const dialog = document.querySelector('#project');
 const content = document.querySelector('#project-content');
 const mediaCache = new Map();
-const covers = new Map();
-const visibleCovers = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    const thumb = entry.target;
-    visibleCovers.unobserve(thumb);
-    const repo = repos.find(item => item.name === thumb.dataset.repo);
-    if (repo) updateCover(repo, thumb);
-  }
-}, {rootMargin:'120px'});
-const cacheKey = 'portfolio-github-v3:' + owner;
+const cacheKey = 'portfolio-github-v4:' + owner;
+const pollInterval = 60000;
+const batchSize = 9;
+const maxPages = 10;
 const cached = readCache();
-const pollInterval = 3 * 60 * 1000;
-let nextCheck = (cached?.time || 0) + pollInterval;
 let repos = cached?.repos || snapshot;
+let limit = batchSize;
+let nextCheck = (cached?.time || 0) + pollInterval;
 let previousFocus;
 let currentRequest;
 
@@ -46,13 +33,13 @@ function node(tag, value, className) {
   return element;
 }
 
-function safeUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
-  } catch {
-    return '';
-  }
+function icon(id) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const use = document.createElementNS(svg.namespaceURI, 'use');
+  svg.setAttribute('aria-hidden', 'true');
+  use.setAttribute('href', '#' + id);
+  svg.append(use);
+  return svg;
 }
 
 function link(label, href, className) {
@@ -65,68 +52,151 @@ function knownProject(name) {
   return Object.hasOwn(curated, name) ? curated[name] : {};
 }
 
+function projectUrl(name) {
+  return 'https://github.com/' + owner + '/' + name;
+}
+
+function demoUrl(repo) {
+  if (!repo.has_pages && repo.name !== 'Berserk') return '';
+  const host = owner.toLowerCase() + '.github.io';
+  return 'https://' + host + '/' + (repo.name.toLowerCase() === host ? '' : repo.name + '/');
+}
+
+// Treat the shared GitHub Pages origin's local storage just like a network response.
+function normalize(repo) {
+  if (typeof repo?.name !== 'string' || !/^[\w.-]{1,100}$/.test(repo.name)
+      || /^\.+$/.test(repo.name) || ignore.includes(repo.name)
+      || repo.html_url !== projectUrl(repo.name)
+      || typeof repo.default_branch !== 'string' || repo.default_branch.length > 250
+      || !repo.default_branch.split('/').every(segment => /^[\w.-]+$/.test(segment) && !/^\.+$/.test(segment))
+      || typeof repo.pushed_at !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(repo.pushed_at)
+      || !Number.isFinite(Date.parse(repo.pushed_at))) return null;
+  return {
+    name:repo.name, default_branch:repo.default_branch,
+    language:typeof repo.language === 'string' ? repo.language.slice(0,50) : null,
+    description:typeof repo.description === 'string' ? repo.description.slice(0,350) : null,
+    pushed_at:repo.pushed_at, has_pages:repo.has_pages === true, html_url:projectUrl(repo.name)
+  };
+}
+
 function readCache() {
   try {
     const entry = JSON.parse(localStorage.getItem(cacheKey));
-    if (Number.isFinite(entry?.time) && Array.isArray(entry.repos)
-      && entry.repos.every(isCatalogRepo)) return entry;
-  } catch { /* Storage may be unavailable in a local or private browser. */ }
-  return null;
+    const age = Date.now() - entry?.time;
+    if (!Number.isFinite(entry?.time) || age < 0 || age > 7 * 86400000
+        || !Array.isArray(entry.repos) || !entry.repos.length || entry.repos.length > maxPages * 100) return;
+    const checked = entry.repos.map(normalize);
+    if (checked.every(Boolean) && new Set(checked.map(repo => repo.name)).size === checked.length) {
+      return {time:entry.time, repos:checked};
+    }
+  } catch { /* A snapshot is bundled for offline or private browsing. */ }
 }
 
 function saveCache(repos) {
-  try {
-    localStorage.setItem(cacheKey, JSON.stringify({time: Date.now(), repos}));
-  } catch { /* The in-memory result remains available. */ }
+  try { localStorage.setItem(cacheKey, JSON.stringify({time:Date.now(), repos})); } catch {}
 }
 
-function renderArchive() {
-  visibleCovers.disconnect();
-  const searchTerm = search.value.trim().toLocaleLowerCase('ru');
+function cardFor(repo) {
+  const project = knownProject(repo.name);
+  const row = node('li', '', 'repo');
+  const title = link('', projectUrl(repo.name));
+  title.dataset.openProject = repo.name;
+  const text = node('strong', project.title || repo.name);
+  text.append(icon('diagonal'));
+  title.append(text);
+  const cover = node('div', '', 'cover');
+  const image = project.images?.[0];
+  if (image) {
+    const thumb = node('img', '', 'thumb');
+    thumb.loading = 'lazy';
+    thumb.alt = '';
+    thumb.src = image.src;
+    if (['Happy-Birthday-Bear-', 'sharik', 'Backup-Verifier', 'Thirteen-Strikes-Game'].includes(repo.name)) cover.classList.add('fit');
+    cover.append(thumb);
+    if (project.motion) previews.add(cover, project.motion);
+  } else {
+    cover.classList.add('generic');
+    cover.textContent = repo.name.slice(0,2).toUpperCase();
+    cover.setAttribute('aria-hidden', 'true');
+    cover.dataset.repo = repo.name;
+    newCovers.observe(cover);
+  }
+  const info = node('small', repo.language || 'GitHub');
+  info.dataset.lang = repo.language || '';
+  const date = node('time', new Date(repo.pushed_at).toLocaleDateString('ru-RU'));
+  date.dateTime = repo.pushed_at;
+  date.title = 'Последнее обновление';
+  info.append(date);
+  row.append(cover, title, node('span', project.summary || repo.description, 'summary'), info);
+  return row;
+}
+
+function renderArchive(reset = false) {
+  if (reset) limit = batchSize;
+  const query = search.value.trim().toLocaleLowerCase('ru');
   const list = repos.filter(repo => {
     const project = knownProject(repo.name);
     return (!language.value || repo.language === language.value)
       && [repo.name, project.title, project.summary, repo.description, repo.language]
-        .join(' ').toLocaleLowerCase('ru').includes(searchTerm);
+        .join(' ').toLocaleLowerCase('ru').includes(query);
   });
-  archive.replaceChildren(...list.map(repo => {
-    const project = knownProject(repo.name);
-    const row = node('li', '', 'repo');
-    const title = link(project.title || repo.name, safeUrl(repo.html_url));
-    title.dataset.openProject = repo.name;
-    const thumb = node('img', '', 'thumb');
-    thumb.loading = 'lazy';
-    thumb.alt = '';
-    thumb.src = project.images?.[0]?.src || 'https://opengraph.githubassets.com/portfolio/' + owner + '/' + encodeURIComponent(repo.name);
-    if (repo.pushed_at) {
-      thumb.dataset.repo = repo.name;
-      visibleCovers.observe(thumb);
-    }
-    title.prepend(thumb);
-    const date = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString('ru-RU') : '';
-    row.append(title, node('span', repo.description || project.summary), node('small', [repo.language, date && 'Пуш ' + date].filter(Boolean).join(' / ')));
-    return row;
-  }));
-  if (!list.length) archive.append(node('li', 'Проекты не найдены.', 'no-results'));
+  const focused = document.activeElement?.dataset.openProject;
+  const displayed = list.slice(0,limit);
+  previews.removeCards(archive);
+  newCovers.disconnect();
+  archive.replaceChildren(...displayed.map(cardFor));
+  document.querySelector('#count').textContent = list.length;
+  more.hidden = list.length <= limit;
+  if (focused) {
+    const target = [...archive.querySelectorAll('a')].find(item => item.dataset.openProject === focused);
+    target?.focus({preventScroll:true});
+  }
+  if (!list.length) {
+    const empty = node('li', '', 'no-results');
+    const clear = node('button', 'Сбросить фильтры', 'text-link');
+    clear.onclick = () => {
+      search.value = language.value = '';
+      renderArchive(true);
+      search.focus();
+    };
+    empty.append(node('p', 'По этому запросу ничего не нашлось.'), clear);
+    archive.append(empty);
+  }
 }
 
 function updateLanguages() {
   const selected = language.value;
   const values = [...new Set(repos.map(repo => repo.language).filter(Boolean))].sort();
-  language.replaceChildren(new Option('Все языки',''), ...values.map(value => new Option(value, value)));
+  language.replaceChildren(new Option('Все языки',''), ...values.map(value => new Option(value,value)));
   if (values.includes(selected)) language.value = selected;
 }
 
-async function github(path, signal, cache = 'default') {
-  const response = await fetch(api + path, { signal: signal || AbortSignal.timeout(9000), cache });
+function fetchPublic(url, signal) {
+  return fetch(url, {signal, cache:'no-cache', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer'});
+}
+
+async function github(path, signal) {
+  const response = await fetchPublic(api + path, signal);
   if (!response.ok) {
     if (response.status === 429 || (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0')) {
       const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000;
-      nextCheck = Math.max(nextCheck, reset, Date.now() + Number(response.headers.get('retry-after') || 60) * 1000);
+      const retry = Number(response.headers.get('retry-after')) || 60;
+      nextCheck = Math.max(nextCheck, reset || 0, Date.now() + retry * 1000);
     }
     throw new Error('GitHub ' + response.status);
   }
   return response.json();
+}
+
+function showStatus(state, label, detail) {
+  syncStatus.dataset.state = state;
+  syncStatus.textContent = label;
+  syncStatus.title = detail;
+}
+
+function updated(time) {
+  const stamp = new Date(time).toLocaleTimeString('ru-RU',{hour:'2-digit', minute:'2-digit'});
+  showStatus('ok', 'GitHub · ' + stamp, 'Последняя проверка в ' + stamp + '. Автообновление раз в минуту.');
 }
 
 async function sync(announce = true) {
@@ -134,89 +204,68 @@ async function sync(announce = true) {
   nextCheck = Date.now() + pollInterval;
   refresh.disabled = true;
   refresh.setAttribute('aria-busy', 'true');
-  if (announce) {
-    status.hidden = false;
-    status.textContent = 'Проверяю обновления на GitHub…';
-  }
+  if (announce) showStatus('loading', 'Проверяю GitHub…', '');
   try {
-    const next = [];
     const signal = AbortSignal.timeout(12000);
-    for (let page = 1; ; page++) {
-      const batch = await github('/users/' + owner + '/repos?per_page=100&sort=pushed&page=' + page, signal, 'no-cache');
-      next.push(...batch.filter(repo => isCatalogRepo(repo) && repo.private === false && !repo.fork && !repo.archived)
-        .map(({name, description, language, homepage, has_pages, html_url, default_branch, pushed_at}) =>
-          ({name, description, language, homepage, has_pages, html_url, default_branch, pushed_at})));
+    const checked = new Map();
+    for (let page = 1; page <= maxPages; page++) {
+      const batch = await github('/users/' + owner + '/repos?per_page=100&sort=pushed&page=' + page, signal);
+      if (!Array.isArray(batch) || batch.length > 100) throw new Error('Invalid response');
+      for (const source of batch) {
+        if (source?.owner?.login !== owner || source.private !== false || source.fork !== false
+            || source.archived !== false || source.disabled === true) continue;
+        const repo = normalize(source);
+        if (repo) checked.set(repo.name, repo);
+      }
       if (batch.length < 100) break;
+      if (page === maxPages) throw new Error('Incomplete list');
     }
-    const changed = JSON.stringify(repos) !== JSON.stringify(next);
-    repos = next;
-    saveCache(repos);
-    if (changed) {
+    const nextRepos = [...checked.values()];
+    if (!nextRepos.length) throw new Error('Empty response');
+    if (JSON.stringify(repos) !== JSON.stringify(nextRepos)) {
+      repos = nextRepos;
       mediaCache.clear();
       updateLanguages();
       renderArchive();
     }
-    if (announce) status.textContent = 'Список обновлён с GitHub.';
+    saveCache(repos);
+    updated(Date.now());
   } catch {
-    if (announce) status.textContent = 'GitHub сейчас недоступен. Сохранённый список проектов остаётся доступен.';
+    showStatus('offline','Сохранённая версия','GitHub недоступен или временно ограничил запросы. Повторю проверку позже.');
   } finally {
     refresh.disabled = false;
     refresh.removeAttribute('aria-busy');
   }
 }
 
-function imagePath(repo, branch, path) {
-  return raw + '/' + owner + '/' + encodeURIComponent(repo.name) + '/'
-    + branch.split('/').map(encodeURIComponent).join('/') + '/'
-    + path.split('/').map(piece => encodeURIComponent(piece)).join('/');
+function imagePath(repo, path) {
+  const parts = [...repo.default_branch.split('/'), ...path.split('/')];
+  if (parts.some(part => !part || /^\.+$/.test(part))) return '';
+  return raw + '/' + owner + '/' + repo.name + '/' + parts.map(encodeURIComponent).join('/');
 }
 
-async function updateCover(repo, thumb) {
-  const revision = repo.name + '/' + repo.pushed_at;
-  if (!covers.has(revision)) {
-    const request = (async () => {
-      const url = imagePath(repo, repo.default_branch, 'README.md') + '?revision=' + encodeURIComponent(repo.pushed_at);
-      const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
-      if (!response.ok) return '';
-      const first = readmeImages(repo, {path:'README.md'}, await response.text())[0];
-      if (!first) return '';
-      const picture = new URL(first.src);
-      if (picture.hostname === 'raw.githubusercontent.com') picture.searchParams.set('revision', repo.pushed_at);
-      return picture.href;
-    })();
-    covers.set(revision, request);
-    request.catch(() => covers.delete(revision));
-  }
-  try {
-    const url = await covers.get(revision);
-    if (url && thumb.isConnected) {
-      const fallback = thumb.src;
-      thumb.addEventListener('error', () => {thumb.src = fallback;}, {once:true});
-      thumb.src = url;
-    }
-  } catch { /* Keep the bundled or GitHub preview while offline. */ }
-}
-
-function readmeImages(repo, readme, markdown) {
-  const base = imagePath(repo, readme.sha_for_commit || readme.ref || repo.default_branch, readme.path);
-  const matches = [...markdown.matchAll(/!\[([^\]]*)\]\(\s*(<[^>]+>|[^\s)]+)[^)]*\)|<img\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>/gi)];
-  return matches.flatMap(match => {
+function readmeImages(repo, markdown) {
+  const base = imagePath(repo, 'README.md');
+  const matches = markdown.matchAll(/!\[([^\]]{0,300})\]\(\s*(<[^>]+>|[^\s)]+)[^)]*\)|<img\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>/gi);
+  const pictures = [];
+  for (const match of matches) {
     const target = match[2]?.replace(/^<|>$/g, '') || match[3];
     try {
       const url = new URL(target, base);
-      if (url.protocol !== 'https:' || !['raw.githubusercontent.com','github.com','user-images.githubusercontent.com','images.githubusercontent.com'].includes(url.hostname)) return [];
-      if (/badg|\b(shields|logo|icon|banner|avatar)\b/i.test(url.pathname + ' ' + (match[1] || ''))) return [];
-      if (url.hostname === 'github.com' && url.pathname.includes('/blob/')) {
+      const root = '/' + owner + '/' + repo.name + '/';
+      if (url.origin === 'https://github.com' && url.pathname.startsWith(root + 'blob/')) {
         url.hostname = 'raw.githubusercontent.com';
         url.pathname = url.pathname.replace('/blob/', '/');
-        url.search = '';
       }
-      if (!/\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname) && !/\/user-attachments\/assets\//.test(url.pathname)) return [];
-      return [{src:url.href, alt:match[1] || 'Скриншот проекта', label:'Из README'}];
-    } catch {
-      return [];
-    }
-  });
+      if (url.origin !== raw || url.username || url.password || !url.pathname.startsWith(root)
+          || !/\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname)
+          || /badg|\b(shields|logo|icon|banner|avatar)\b/i.test(url.pathname + ' ' + (match[1] || ''))) continue;
+      url.search = url.hash = '';
+      pictures.push({src:url.href, alt:match[1] || 'Скриншот проекта', label:'Из README'});
+      if (pictures.length === 10) break;
+    } catch { /* Ignore invalid image URLs. */ }
+  }
+  return pictures;
 }
 
 function readmeSummary(markdown) {
@@ -233,44 +282,61 @@ function screenshotPaths(tree) {
     && !/(badge|logo|favicon|avatar)/i.test(item.path)).slice(0, 10);
 }
 
-async function getMedia(repo, signal) {
-  const revision = repo.name + '/' + (repo.pushed_at || repo.default_branch);
-  if (mediaCache.has(revision)) return mediaCache.get(revision);
-  const prefix = '/repos/' + owner + '/' + encodeURIComponent(repo.name);
-  const [readme, tree] = await Promise.allSettled([
-    github(prefix + '/readme', signal, 'no-cache'),
-    github(prefix + '/git/trees/' + encodeURIComponent(repo.default_branch) + '?recursive=1', signal, 'no-cache')
-  ]);
-  const pictures = [];
-  let summary = '';
-  if (readme.status === 'fulfilled' && readme.value.encoding === 'base64') {
-    const markdown = new TextDecoder().decode(Uint8Array.from(atob(readme.value.content), value => value.charCodeAt(0)));
-    pictures.push(...readmeImages(repo, readme.value, markdown));
-    summary = readmeSummary(markdown);
-  } else {
-    try {
-      const url = imagePath(repo, repo.default_branch, 'README.md');
-      const response = await fetch(url, {signal});
-      if (response.ok) {
-        const markdown = await response.text();
-        pictures.push(...readmeImages(repo, {path:'README.md'}, markdown));
-        summary = readmeSummary(markdown);
-      }
-    } catch { /* Local project visuals remain available. */ }
+// Only look up a remote cover for newly discovered projects without packaged artwork.
+const readmes = new Map();
+async function readmeFor(repo) {
+  const key = repo.name + '/' + repo.pushed_at;
+  if (!readmes.has(key)) {
+    const request = (async () => {
+      const response = await fetchPublic(imagePath(repo,'README.md'), AbortSignal.timeout(8000));
+      if (!response.ok) throw new Error('README ' + response.status);
+      const markdown = (await response.text()).slice(0,150000);
+      return {pictures:readmeImages(repo,markdown), summary:readmeSummary(markdown)};
+    })();
+    readmes.set(key,request);
+    request.catch(() => readmes.delete(key));
   }
+  return readmes.get(key);
+}
+
+const newCovers = new IntersectionObserver(entries => {
+  for (const {isIntersecting, target} of entries) {
+    if (!isIntersecting) continue;
+    newCovers.unobserve(target);
+    const repo = repos.find(repo => repo.name === target.dataset.repo);
+    if (!repo) continue;
+    readmeFor(repo).then(({pictures, summary}) => {
+      if (!target.isConnected) return;
+      if (summary && !repo.description) target.parentElement.querySelector('.summary').textContent = summary;
+      const first = pictures.find(pic => !/\.gif$/i.test(pic.src));
+      if (!first) return;
+      const thumb = node('img', '', 'thumb');
+      thumb.alt = '';
+      thumb.onload = () => target.replaceChildren(thumb);
+      thumb.src = first.src;
+    }).catch(() => {});
+  }
+}, {rootMargin:'180px'});
+
+async function getMedia(repo, signal) {
+  const revision = repo.name + '/' + repo.pushed_at;
+  if (mediaCache.has(revision)) return mediaCache.get(revision);
+  const prefix = '/repos/' + owner + '/' + repo.name;
+  const [readme, tree] = await Promise.allSettled([
+    readmeFor(repo),
+    github(prefix + '/git/trees/' + encodeURIComponent(repo.default_branch) + '?recursive=1', signal)
+  ]);
+  const pictures = [...(readme.value?.pictures || [])];
   if (tree.status === 'fulfilled') {
     pictures.push(...screenshotPaths(tree.value).map(({path}) => ({
-      src:imagePath(repo, repo.default_branch, path), alt:'Скриншот ' + path.split('/').at(-1), label:'Из репозитория'
+      src:imagePath(repo, path), alt:'Скриншот ' + path.split('/').at(-1), label:'Из репозитория'
     })));
   }
-  const result = {pictures, summary, available: [readme, tree].some(outcome => outcome.status === 'fulfilled')};
-  if (repo.pushed_at) for (const picture of pictures) {
-    const url = new URL(picture.src);
-    if (url.hostname === 'raw.githubusercontent.com') {
-      url.searchParams.set('revision', repo.pushed_at);
-      picture.src = url.href;
-    }
-  }
+  const result = {
+    pictures:pictures.filter(pic => pic.src && !/\.gif$/i.test(pic.src)),
+    summary:readme.value?.summary,
+    available:[readme,tree].some(outcome => outcome.status === 'fulfilled')
+  };
   if (result.available && !signal.aborted) mediaCache.set(revision, result);
   return result;
 }
@@ -302,7 +368,10 @@ function gallery(pictures) {
   list.tabIndex = 0;
   list.setAttribute('aria-label', 'Изображения проекта');
   for (const [delta, label] of [[-1,'Предыдущий кадр'], [1,'Следующий кадр']]) {
-    const button = node('button', delta < 0 ? '‹' : '›', 'quiet');
+    const button = node('button', '', 'round');
+    const arrow = icon('arrow');
+    if (delta < 0) arrow.classList.add('left');
+    button.append(arrow);
     button.setAttribute('aria-label', label);
     button.onclick = () => list.scrollBy({left: delta * list.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     controls.append(button);
@@ -319,13 +388,17 @@ function renderProject(repo) {
   const extra = node('p', project.detail, 'project-detail');
   extra.hidden = !project.detail;
   const actions = node('div', '', 'project-actions');
-  const demo = safeUrl(repo.homepage) || (repo.has_pages ? 'https://' + owner.toLowerCase() + '.github.io/' + encodeURIComponent(repo.name) + '/' : '');
-  if (demo) actions.append(link('Открыть демо', demo, 'btn'));
-  actions.append(link('Репозиторий', safeUrl(repo.html_url), 'quiet'));
-  actions.append(link('README', safeUrl(repo.html_url) + '#readme', 'quiet'));
+  const demo = demoUrl(repo);
+  if (demo) {
+    const visit = link('Открыть сайт', demo, 'btn');
+    visit.append(icon('diagonal'));
+    actions.append(visit);
+  }
+  actions.append(link('Репозиторий', projectUrl(repo.name), 'text-link'));
+  actions.append(link('README', projectUrl(repo.name) + '#readme', 'text-link'));
   const meta = node('p', [project.kind, repo.language].filter(Boolean).join(' / '), 'project-meta');
   const media = node('div', '', 'project-media');
-  const fallback = project.images || [{src: 'https://opengraph.githubassets.com/portfolio/' + owner + '/' + encodeURIComponent(repo.name), alt: repo.name, label: 'Обложка GitHub'}];
+  const fallback = project.images || [];
   if (fallback.length) media.append(gallery(fallback));
   else media.append(node('p', 'Загружаю скриншоты…', 'status'));
   content.replaceChildren(title, meta, description, extra, actions, media);
@@ -339,6 +412,8 @@ async function openProject(repo, trigger) {
   const { description, media, fallback } = renderProject(repo);
   previousFocus = trigger;
   dialog.showModal();
+  dialog.scrollTop = 0;
+  previews.refresh();
   const timer = setTimeout(() => controller.abort(), 9000);
   try {
     const result = await getMedia(repo, controller.signal);
@@ -351,11 +426,11 @@ async function openProject(repo, trigger) {
       seen.add(picture.src);
       sourcePictures.push(picture);
     }
-    if (sourcePictures.length) {
-      const backups = fallback.filter(picture => !sourcePictures.some(remote => remote.src.split('/').pop() === picture.src.split('/').pop()));
-      media.replaceChildren(gallery([...sourcePictures, ...backups].slice(0, 10)));
-    }
-    else if (!fallback.length) {
+    const extra = sourcePictures.filter(pic =>
+      !fallback.some(local => local.src.split('/').pop() === pic.src.split('/').pop()));
+    if (extra.length) {
+      media.replaceChildren(gallery([...fallback, ...extra].slice(0, 10)));
+    } else if (!fallback.length) {
       media.replaceChildren(node('p', result.available ? 'Скриншоты в репозитории не найдены.' : 'Не удалось проверить скриншоты на GitHub.', 'status'));
     }
   } catch {
@@ -378,35 +453,53 @@ document.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => {
   currentRequest?.abort();
-  previousFocus?.focus();
+  previousFocus?.focus({preventScroll:true});
+  previews.refresh();
 });
-search.addEventListener('input', renderArchive);
-language.addEventListener('change', renderArchive);
+document.querySelector('.dialog-close button').onclick = () => dialog.close();
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+
+function setCompact(enabled) {
+  archive.classList.toggle('compact', enabled);
+  compact.setAttribute('aria-pressed', String(enabled));
+  grid.setAttribute('aria-pressed', String(!enabled));
+  try { localStorage.setItem('portfolio-compact', String(enabled)); } catch {}
+}
+compact.onclick = () => setCompact(true);
+grid.onclick = () => setCompact(false);
+try { setCompact(localStorage.getItem('portfolio-compact') === 'true'); } catch {}
+more.onclick = () => {
+  const first = limit;
+  limit += batchSize;
+  renderArchive();
+  archive.children[first]?.querySelector('a')?.focus({preventScroll:true});
+};
+search.addEventListener('input', () => renderArchive(true));
+language.addEventListener('change', () => renderArchive(true));
+document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey
+      || dialog.open || event.target.matches('input,select,textarea,[contenteditable]')) return;
+  event.preventDefault();
+  search.focus();
+});
 refresh.addEventListener('click', () => sync());
+previews.add(document.querySelector('.berserk .preview'), curated.Berserk.motion);
 updateLanguages();
 renderArchive();
 document.querySelector('#filters').hidden = false;
 refresh.hidden = false;
+if (cached) updated(cached.time);
+else showStatus('loading','Проверяю GitHub…','');
 function checkUpdates() {
-  if (!document.hidden && Date.now() >= nextCheck) sync(false);
+  if (!document.hidden && !dialog.open && Date.now() >= nextCheck) sync(false);
 }
-setInterval(checkUpdates, 15000);
+setInterval(checkUpdates, 5000);
 document.addEventListener('visibilitychange', checkUpdates);
-window.addEventListener('online', checkUpdates);
+dialog.addEventListener('close', checkUpdates);
+window.addEventListener('online', () => sync(false));
 checkUpdates();
-
-const compact = document.createElement('button');
-compact.className = 'quiet view-toggle';
-compact.textContent = 'Компактный список';
-compact.setAttribute('aria-pressed', 'false');
-refresh.before(compact);
-function setCompact(enabled) {
-  archive.classList.toggle('compact', enabled);
-  compact.setAttribute('aria-pressed', String(enabled));
-}
-try { setCompact(localStorage.getItem('portfolio-compact') === 'true'); } catch {}
-compact.onclick = () => {
-  const enabled = !archive.classList.contains('compact');
-  setCompact(enabled);
-  try { localStorage.setItem('portfolio-compact', String(enabled)); } catch {}
-};
