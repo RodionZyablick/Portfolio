@@ -7,6 +7,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:620;letter-spacing:-.05em}
 .slide{min-width:100%;flex:0 0 100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;scroll-snap-align:start;padding:clamp(1.3rem,3.5vw,3.5rem);gap:var(--gap-columns)}
 .case-copy h2{font-size:clamp(2.2rem,4.8vw,4.65rem);line-height:1.04}
 .case-copy p{margin:1.3rem 0 2rem;max-width:32ch;color:var(--on-dark);font-size:1.1rem}
+.case-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.25rem;font-size:.9rem}
+.case-actions a:not(.btn){display:inline-flex;align-items:center;min-height:var(--control);text-underline-offset:.25em}
+.case-actions a:not(.btn):hover{color:var(--mint)}
 .case-copy .btn{background:var(--mint);color:var(--color-ink);border:0}
 .case-img img{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:var(--screen);border-radius:10px}
 .rail-controls{display:flex;align-items:center;justify-content:flex-end;gap:.55rem;margin-top:1rem}
