@@ -1,213 +1,262 @@
 window.portfolioData = {
+  "ignore": [
+    "Portfolio",
+    "SCRIBO---Speak-and-he-will-write-it",
+    "Mountain",
+    "cool_app"
+  ],
   "repos": [
     {
       "name": "Berserk",
-      "description": null,
+      "default_branch": "main",
       "language": "HTML",
-      "homepage": "https://rodionzyablick.github.io/Berserk/",
+      "description": null,
+      "pushed_at": "2026-12-12T21:35:35Z",
       "has_pages": true,
-      "html_url": "https://github.com/RodionZyablick/Berserk",
-      "default_branch": "main",
-      "updated_at": "2026-12-12T21:33:20Z"
+      "html_url": "https://github.com/RodionZyablick/Berserk"
     },
     {
-      "name": "Black-Hole-Console-fun-project-",
-      "description": null,
-      "language": "JavaScript",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/Black-Hole-Console-fun-project-",
+      "name": "velvet-beauty",
       "default_branch": "main",
-      "updated_at": "2026-12-04T06:19:22Z"
+      "language": "CSS",
+      "description": null,
+      "pushed_at": "2026-12-12T10:25:20Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/velvet-beauty"
     },
     {
-      "name": "Happy-Birthday-Bear-",
-      "description": null,
-      "language": null,
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/Happy-Birthday-Bear-",
+      "name": "Zyabick-Studio-Desktop",
       "default_branch": "main",
-      "updated_at": "2026-11-30T07:11:59Z"
+      "language": "Python",
+      "description": "Zyabick Studio Desktop 0.5.5: local video clipping, subtitles, and export.",
+      "pushed_at": "2026-12-10T14:46:02Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Zyabick-Studio-Desktop"
+    },
+    {
+      "name": "USK-Android",
+      "default_branch": "main",
+      "language": "Java",
+      "description": "USK Android 0.9-preview: offline study notes, excerpts, and share-to-app import.",
+      "pushed_at": "2026-12-10T14:45:57Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/USK-Android"
+    },
+    {
+      "name": "Thirteen-Strikes-Game",
+      "default_branch": "main",
+      "language": "GDScript",
+      "description": "Тринадцать ударов · Готическая визуальная новелла на Godot",
+      "pushed_at": "2026-12-10T14:43:47Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Thirteen-Strikes-Game"
+    },
+    {
+      "name": "Willow-Valley",
+      "default_branch": "main",
+      "language": "C#",
+      "description": null,
+      "pushed_at": "2026-12-10T14:43:32Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Willow-Valley"
     },
     {
       "name": "If-You-Know",
-      "description": null,
-      "language": null,
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/If-You-Know",
       "default_branch": "main",
-      "updated_at": "2026-11-22T21:10:22Z"
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-07T11:45:54Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/If-You-Know"
     },
     {
-      "name": "Oborot",
-      "description": null,
-      "language": "HTML",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/Oborot",
+      "name": "Flint-Minecraft-teammate-",
       "default_branch": "main",
-      "updated_at": "2026-11-11T12:39:02Z"
-    },
-    {
-      "name": "RUST",
+      "language": "Java",
       "description": null,
-      "language": "HTML",
-      "homepage": null,
+      "pushed_at": "2026-12-07T09:41:53Z",
       "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/RUST",
-      "default_branch": "main",
-      "updated_at": "2026-11-07T18:04:23Z"
-    },
-    {
-      "name": "Backup-Verifier",
-      "description": null,
-      "language": "Python",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/Backup-Verifier",
-      "default_branch": "main",
-      "updated_at": "2026-11-02T22:10:27Z"
+      "html_url": "https://github.com/RodionZyablick/Flint-Minecraft-teammate-"
     },
     {
       "name": "ENTERPRISE-stack",
-      "description": null,
+      "default_branch": "main",
       "language": "Shell",
-      "homepage": null,
+      "description": null,
+      "pushed_at": "2026-12-07T09:38:58Z",
       "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/ENTERPRISE-stack",
-      "default_branch": "main",
-      "updated_at": "2026-11-02T21:54:16Z"
+      "html_url": "https://github.com/RodionZyablick/ENTERPRISE-stack"
     },
     {
-      "name": "SCRIBO-voice-notes",
-      "description": null,
+      "name": "Backup-Verifier",
+      "default_branch": "main",
       "language": "Python",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/SCRIBO-voice-notes",
-      "default_branch": "main",
-      "updated_at": "2026-10-19T21:24:48Z"
-    },
-    {
-      "name": "Pomoshnik",
       "description": null,
-      "language": "HTML",
-      "homepage": null,
+      "pushed_at": "2026-12-07T09:37:13Z",
       "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/Pomoshnik",
-      "default_branch": "main",
-      "updated_at": "2026-10-19T20:44:00Z"
-    },
-    {
-      "name": "sysadmin-monitor-bot",
-      "description": null,
-      "language": "Python",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/sysadmin-monitor-bot",
-      "default_branch": "main",
-      "updated_at": "2026-10-03T12:39:59Z"
-    },
-    {
-      "name": "TABACHKA",
-      "description": null,
-      "language": "CSS",
-      "homepage": null,
-      "has_pages": true,
-      "html_url": "https://github.com/RodionZyablick/TABACHKA",
-      "default_branch": "main",
-      "updated_at": "2026-07-05T15:23:09Z"
-    },
-    {
-      "name": "krestyki",
-      "description": null,
-      "language": "Python",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/krestyki",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T14:19:49Z"
-    },
-    {
-      "name": "chyslo",
-      "description": null,
-      "language": "Python",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/chyslo",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T14:16:09Z"
-    },
-    {
-      "name": "sharik",
-      "description": null,
-      "language": "Python",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/sharik",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T14:12:51Z"
-    },
-    {
-      "name": "weather",
-      "description": null,
-      "language": "JavaScript",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/weather",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T14:04:00Z"
-    },
-    {
-      "name": "risovalka",
-      "description": null,
-      "language": "JavaScript",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/risovalka",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T14:02:38Z"
-    },
-    {
-      "name": "minecraft",
-      "description": null,
-      "language": "CSS",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/minecraft",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T14:00:58Z"
-    },
-    {
-      "name": "check-mission",
-      "description": null,
-      "language": "JavaScript",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/check-mission",
-      "default_branch": "main",
-      "updated_at": "2025-05-22T13:57:10Z"
-    },
-    {
-      "name": "forest",
-      "description": null,
-      "language": "JavaScript",
-      "homepage": null,
-      "has_pages": false,
-      "html_url": "https://github.com/RodionZyablick/forest",
-      "default_branch": "master",
-      "updated_at": "2025-05-21T23:59:59Z"
+      "html_url": "https://github.com/RodionZyablick/Backup-Verifier"
     },
     {
       "name": "generator_parolya",
-      "html_url": "https://github.com/RodionZyablick/generator_parolya",
-      "language": "Python",
       "default_branch": "main",
+      "language": "Python",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:51Z",
       "has_pages": false,
-      "homepage": null,
-      "description": null
+      "html_url": "https://github.com/RodionZyablick/generator_parolya"
+    },
+    {
+      "name": "sharik",
+      "default_branch": "main",
+      "language": "Python",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:47Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/sharik"
+    },
+    {
+      "name": "weather",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:23Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/weather"
+    },
+    {
+      "name": "chyslo",
+      "default_branch": "main",
+      "language": "Python",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:23Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/chyslo"
+    },
+    {
+      "name": "RUST",
+      "default_branch": "main",
+      "language": "HTML",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:22Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/RUST"
+    },
+    {
+      "name": "minecraft",
+      "default_branch": "main",
+      "language": "CSS",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:22Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/minecraft"
+    },
+    {
+      "name": "forest",
+      "default_branch": "master",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:18Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/forest"
+    },
+    {
+      "name": "risovalka",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:06Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/risovalka"
+    },
+    {
+      "name": "check-mission",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-07T09:36:02Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/check-mission"
+    },
+    {
+      "name": "krestyki",
+      "default_branch": "main",
+      "language": "Python",
+      "description": null,
+      "pushed_at": "2026-12-07T09:35:57Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/krestyki"
+    },
+    {
+      "name": "Oborot",
+      "default_branch": "main",
+      "language": "HTML",
+      "description": null,
+      "pushed_at": "2026-12-07T09:35:00Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Oborot"
+    },
+    {
+      "name": "SCRIBO-voice-notes",
+      "default_branch": "main",
+      "language": "Python",
+      "description": null,
+      "pushed_at": "2026-12-07T09:34:57Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/SCRIBO-voice-notes"
+    },
+    {
+      "name": "Pomoshnik",
+      "default_branch": "main",
+      "language": "HTML",
+      "description": null,
+      "pushed_at": "2026-12-07T09:34:52Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Pomoshnik"
+    },
+    {
+      "name": "Happy-Birthday-Bear-",
+      "default_branch": "main",
+      "language": "HTML",
+      "description": null,
+      "pushed_at": "2026-12-07T09:32:44Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Happy-Birthday-Bear-"
+    },
+    {
+      "name": "Nightmare-",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-07T09:17:21Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Nightmare-"
+    },
+    {
+      "name": "Black-Hole-Console-fun-project-",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-04T06:19:18Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/Black-Hole-Console-fun-project-"
+    },
+    {
+      "name": "sysadmin-monitor-bot",
+      "default_branch": "main",
+      "language": "Python",
+      "description": null,
+      "pushed_at": "2026-10-03T12:39:55Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/sysadmin-monitor-bot"
+    },
+    {
+      "name": "TABACHKA",
+      "default_branch": "main",
+      "language": "CSS",
+      "description": null,
+      "pushed_at": "2026-07-05T15:23:06Z",
+      "has_pages": true,
+      "html_url": "https://github.com/RodionZyablick/TABACHKA"
     }
   ],
   "curated": {
@@ -222,7 +271,8 @@ window.portfolioData = {
           "alt": "Главная страница «Берсерка» с Гатсом на фоне багрового солнца",
           "label": "Пролог «Путь Чёрного мечника»"
         }
-      ]
+      ],
+      "motion": "media/berserk.mp4"
     },
     "Black-Hole-Console-fun-project-": {
       "title": "Из пыли",
@@ -270,9 +320,9 @@ window.portfolioData = {
       "detail": "Инструмент восстанавливает PostgreSQL или MySQL в изолированном контейнере и проверяет структуру и содержимое восстановленной базы.",
       "images": [
         {
-          "src": "media/Backup-Verifier.jpg",
-          "alt": "Backup Verifier — Схема работы по README",
-          "label": "Схема работы по README"
+          "src": "media/Backup-Verifier.png",
+          "alt": "Результат проверки восстановления базы данных",
+          "label": "Скриншот проекта"
         }
       ]
     },
@@ -283,21 +333,21 @@ window.portfolioData = {
       "detail": "Prometheus собирает метрики, Grafana показывает их на дашбордах, а Restic отправляет резервные копии в S3-совместимое хранилище.",
       "images": [
         {
-          "src": "media/ENTERPRISE-stack.jpg",
-          "alt": "Enterprise Stack — Схема работы по README",
-          "label": "Схема работы по README"
+          "src": "media/stack.svg",
+          "alt": "Слои инфраструктуры",
+          "label": "Иллюстрация"
         }
       ]
     },
     "Happy-Birthday-Bear-": {
       "title": "Открытка с медведем",
       "kind": "Эксперимент",
-      "summary": "Браузерная поздравительная открытка с видео.",
+      "summary": "Открытка на день рождения с музыкой, подарком и медведем из символов.",
       "images": [
         {
           "src": "media/Happy-Birthday-Bear-.jpg",
-          "alt": "Открытка с медведем — Обложка проекта",
-          "label": "Обложка проекта"
+          "alt": "Медведь с поздравлением",
+          "label": "Скриншот проекта"
         }
       ]
     },
@@ -317,9 +367,9 @@ window.portfolioData = {
       "summary": "Следит за процессором, памятью, диском и сетью. Отправляет в Telegram предупреждения и сообщения о восстановлении.",
       "images": [
         {
-          "src": "media/sysadmin-monitor-bot.jpg",
-          "alt": "Monitor Bot — Схема работы по README",
-          "label": "Схема работы по README"
+          "src": "media/monitor.svg",
+          "alt": "Мониторинг и уведомления в Telegram",
+          "label": "Иллюстрация"
         }
       ]
     },
@@ -327,11 +377,12 @@ window.portfolioData = {
       "images": [
         {
           "src": "media/If-You-Know.jpg",
-          "alt": "If-You-Know — Обложка проекта",
-          "label": "Обложка проекта"
+          "alt": "Экран студии писем",
+          "label": "Скриншот проекта"
         }
       ],
-      "summary": "Студия для превращения личного письма в интерактивный фильм."
+      "summary": "Студия, в которой личное письмо превращается в интерактивный фильм.",
+      "title": "Если бы ты знала"
     },
     "RUST": {
       "images": [
@@ -340,7 +391,9 @@ window.portfolioData = {
           "alt": "RUST — Скриншот приложения",
           "label": "Скриншот приложения"
         }
-      ]
+      ],
+      "title": "RUST",
+      "summary": "Интерактивный путеводитель по миру Rust. В одиннадцати главах меняются погода, звук и пейзажи."
     },
     "TABACHKA": {
       "images": [
@@ -349,43 +402,53 @@ window.portfolioData = {
           "alt": "TABACHKA — Скриншот приложения",
           "label": "Скриншот приложения"
         }
-      ]
+      ],
+      "title": "Табачка Фидбек",
+      "summary": "Форма обратной связи с оценками и комментариями."
     },
     "krestyki": {
       "images": [
         {
           "src": "media/krestyki.jpg",
-          "alt": "krestyki — Обложка проекта",
-          "label": "Обложка проекта"
+          "alt": "Игровая партия в терминале",
+          "label": "Скриншот проекта"
         }
-      ]
+      ],
+      "title": "Крестики-нолики",
+      "summary": "Консольная версия игры для двоих на поле три на три."
     },
     "chyslo": {
       "images": [
         {
           "src": "media/chyslo.jpg",
-          "alt": "chyslo — Обложка проекта",
-          "label": "Обложка проекта"
+          "alt": "Угадывание числа в терминале",
+          "label": "Скриншот проекта"
         }
-      ]
+      ],
+      "title": "Угадай число",
+      "summary": "Игра на Python с подсказками «больше» и «меньше». Цель — отгадать число от 1 до 100 за минимум попыток."
     },
     "sharik": {
       "images": [
         {
-          "src": "media/sharik.jpg",
-          "alt": "sharik — Обложка проекта",
-          "label": "Обложка проекта"
+          "src": "media/sharik.png",
+          "alt": "Шарик внутри колец",
+          "label": "Скриншот проекта"
         }
-      ]
+      ],
+      "title": "Шарик и кольца",
+      "summary": "Анимация на Pygame. Шарик отскакивает от сужающихся цветных колец."
     },
     "weather": {
       "images": [
         {
-          "src": "media/weather.jpg",
-          "alt": "weather — Скриншот приложения",
-          "label": "Скриншот приложения"
+          "src": "media/weather.svg",
+          "alt": "Облачно с прояснениями",
+          "label": "Иллюстрация"
         }
-      ]
+      ],
+      "title": "Прогноз погоды",
+      "summary": "Погода по названию города или геолокации с переключением между градусами Цельсия и Фаренгейта."
     },
     "risovalka": {
       "images": [
@@ -394,7 +457,9 @@ window.portfolioData = {
           "alt": "risovalka — Скриншот приложения",
           "label": "Скриншот приложения"
         }
-      ]
+      ],
+      "title": "Неоновые частицы",
+      "summary": "Рисование светящимися следами на Canvas. Частицы меняют траекторию вслед за курсором."
     },
     "minecraft": {
       "images": [
@@ -403,7 +468,9 @@ window.portfolioData = {
           "alt": "minecraft — Скриншот приложения",
           "label": "Скриншот приложения"
         }
-      ]
+      ],
+      "title": "Minecraft Dimensions",
+      "summary": "Путешествие между мирами Minecraft с параллаксом, частицами и переходами."
     },
     "check-mission": {
       "images": [
@@ -412,27 +479,110 @@ window.portfolioData = {
           "alt": "check-mission — Скриншот приложения",
           "label": "Скриншот приложения"
         }
-      ]
+      ],
+      "title": "Мои задачи",
+      "summary": "Список дел со сроками, приоритетами и доступом без интернета."
     },
     "forest": {
       "images": [
         {
           "src": "media/forest.jpg",
-          "alt": "forest — Скриншот приложения",
-          "label": "Скриншот приложения"
+          "alt": "Закат в горах",
+          "label": "Скриншот проекта"
         }
-      ]
+      ],
+      "title": "Forest",
+      "summary": "Пять пейзажей с анимированными лесами, горами и водой."
     },
     "generator_parolya": {
       "title": "Генератор паролей",
-      "summary": "Консольная утилита с выбором количества и длины паролей.",
+      "summary": "Учебная консольная утилита на Python с выбором длины и количества паролей.",
       "images": [
         {
           "src": "media/generator_parolya.jpg",
-          "alt": "Генератор паролей — Обложка проекта",
-          "label": "Обложка проекта"
+          "alt": "Пример запуска в терминале",
+          "label": "Скриншот проекта"
         }
       ]
+    },
+    "velvet-beauty": {
+      "title": "Velvet",
+      "summary": "Сайт для бьюти-студии с галереей работ и подборкой образов.",
+      "images": [
+        {
+          "src": "media/velvet-beauty.webp",
+          "alt": "Главная страница Velvet",
+          "label": "Скриншот проекта"
+        }
+      ]
+    },
+    "Zyabick-Studio-Desktop": {
+      "title": "Zyabick Studio",
+      "summary": "Настольный редактор вертикальных роликов с субтитрами, предпросмотром и экспортом через FFmpeg.",
+      "images": [
+        {
+          "src": "media/studio.svg",
+          "alt": "Монтаж видео",
+          "label": "Иллюстрация"
+        }
+      ]
+    },
+    "USK-Android": {
+      "title": "USK Android",
+      "summary": "Лекции, цитаты и карточки для повторения. Заметки и записи хранятся на телефоне.",
+      "images": [
+        {
+          "src": "media/usk.svg",
+          "alt": "Аудиозаметки на смартфоне",
+          "label": "Иллюстрация"
+        }
+      ]
+    },
+    "Thirteen-Strikes-Game": {
+      "title": "Тринадцать ударов",
+      "summary": "Готическая новелла на Godot. Расследуй исчезновения в городе, где документам верят больше, чем свидетелям.",
+      "images": [
+        {
+          "src": "media/east-gate.webp",
+          "alt": "Восточные ворота",
+          "label": "Иллюстрация из игры"
+        }
+      ]
+    },
+    "Willow-Valley": {
+      "title": "Willow Valley",
+      "summary": "Симуляция деревни, где жители сами решают, когда собирать еду, работать и общаться.",
+      "images": [
+        {
+          "src": "media/village.svg",
+          "alt": "Деревня у леса",
+          "label": "Иллюстрация"
+        }
+      ]
+    },
+    "Flint-Minecraft-teammate-": {
+      "title": "Flint",
+      "summary": "Кот-напарник для Minecraft. Путешествует рядом с игроком и помогает добывать ресурсы.",
+      "images": [
+        {
+          "src": "media/Flint-Minecraft-teammate-.png",
+          "alt": "Кот Флинт в Minecraft",
+          "label": "Скриншот проекта"
+        }
+      ],
+      "motion": "media/Flint-Minecraft-teammate-.gif"
+    },
+    "Nightmare-": {
+      "title": "Night Nightmare",
+      "summary": "Готическая ASCII-анимация в терминале. За треснувшим зрачком проступают затопленные руины.",
+      "images": [
+        {
+          "src": "media/Nightmare-.jpg",
+          "alt": "Кадры терминальной анимации",
+          "label": "Скриншот проекта"
+        }
+      ],
+      "motion": "media/nightmare.mp4"
     }
   }
 };
