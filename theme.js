@@ -2,15 +2,20 @@
 
 const root = document.documentElement;
 try {
-  if (localStorage.getItem('portfolio-theme') === 'dark') root.dataset.theme = 'dark';
-} catch { /* Keep the default light palette when storage is disabled. */ }
+  if (localStorage.getItem('portfolio-theme') === 'light') root.dataset.theme = 'light';
+} catch { /* Keep the default dark palette when storage is disabled. */ }
 
 document.addEventListener('DOMContentLoaded', () => {
   const theme = document.querySelector('#theme');
   function syncTheme() {
     const dark = root.dataset.theme === 'dark';
     theme.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#102321' : '#f2faf6';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0b1112' : '#f5f8ef';
+    const knight = document.querySelector('#knight');
+    const scene = dark ? 'media/knight-dusk.webp' : 'media/knight-dawn.webp';
+    if (knight.getAttribute('src') !== scene) knight.src = scene;
+    knight.alt = dark ? 'Белый кот в рыцарском шлеме у костра на фоне затмения'
+                      : 'Белый кот в рыцарском шлеме щурится на рассвете';
   }
   syncTheme();
   theme.hidden = false;

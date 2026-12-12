@@ -20,7 +20,9 @@ figcaption { font-size:14px; padding:10px 0; text-align:center }
 @media (max-width:1080px) {
   :root { --gutter:5vw }
   h1 { font-size:8.3vw }
-  .art { margin-inline:-13% -7% }
+  .hero-inner { padding-block:28px }
+  .intro p { margin-bottom:22px }
+  h1 { margin-block:15px 20px }
   .case-actions { gap:14px; margin-top:22px }
   .case-actions .btn { padding-inline:18px; min-height:45px }
   .repo-list { gap:18px }
@@ -44,7 +46,7 @@ figcaption { font-size:14px; padding:10px 0; text-align:center }
 }
 @media (max-width:760px) {
   .nav-wrap { height:auto; min-height:68px; flex-wrap:wrap }
-  .brand { font-size:23px }
+  .brand { font-size:27px }
   .brand img { width:36px; margin-right:6px }
   .github { width:40px; height:40px; padding:0 }
   .github span, .github svg:last-child { display:none }
@@ -60,7 +62,8 @@ figcaption { font-size:14px; padding:10px 0; text-align:center }
   .intro p { font-size:16px; margin-bottom:20px }
   h1 { margin-block:12px 18px }
   .intro .btn { font-size:15px; min-height:48px; padding-inline:18px; gap:14px }
-  .hero { padding-block:34px 48px }
+  .hero-inner { padding-block:22px }
+  .blessing { font-size:14px; padding:8px 12px }
   .section-head { margin-bottom:20px }
   .section-head h2 { font-size:clamp(23px,4vw,30px) }
   .round { width:40px; height:40px }
@@ -90,13 +93,25 @@ figcaption { font-size:14px; padding:10px 0; text-align:center }
 }
 @media (max-width:600px) {
   :root { --gutter:max(18px,5vw) }
-  .hero { display:flex; flex-direction:column; text-align:center; padding-block:32px 39px }
+  .hero { display:flex; flex-direction:column; text-align:center }
+  .hero-inner { min-height:0; padding-block:28px 0 }
+  #projects { margin-top:25px }
+  #projects .section-head:after { display:none }
   .intro { width:100% }
   .intro p { margin-inline:auto; max-width:22em; text-wrap:balance }
-  h1 { font-size:clamp(58px,15vw,76px); letter-spacing:-.064em }
-  .art { margin:25px 0 -6px; width:min(108%,450px) }
+  h1 { font-size:clamp(65px,17vw,84px) }
+  .art {
+    position:relative; width:100%; margin:10px 0 0; right:auto;
+    --edge:linear-gradient(180deg, transparent 0%, #000c 7%, black 15%);
+  }
+  .art img { width:110%; margin-left:-10% }
+  .art canvas { width:110%; left:-10% }
+  #pet { left:31.8%; width:42.9% }
+  #bonfire { left:14.2%; width:18.7% }
+  .blessing { left:50% }
+  #bonfire:focus-visible:after { left:85% }
   .section-head { gap:6px; margin-bottom:16px }
-  .section-head h2 { font-size:clamp(20px,5.6vw,28px); gap:.32em; line-height:1.12 }
+  .section-head h2 { font-size:clamp(22px,6.4vw,32px); gap:.32em; line-height:1.12 }
   #position { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .controls .round { width:36px; height:36px }
   .controls svg { width:18px }
@@ -123,7 +138,7 @@ figcaption { font-size:14px; padding:10px 0; text-align:center }
   .project-actions .btn { width:100% }
 }
 @media (max-width:370px) {
-  .section-head h2 { font-size:18px }
+  .section-head h2 { font-size:21px }
   .case-actions { gap:12px }
   .case-actions .btn { padding-inline:12px; gap:6px }
   .case-copy { padding:0 2px }
