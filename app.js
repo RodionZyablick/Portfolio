@@ -456,13 +456,33 @@ dialog.addEventListener('close', () => {
   previousFocus?.focus({preventScroll:true});
   previews.refresh();
 });
-document.querySelector('.dialog-close button').onclick = () => dialog.close();
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right
-      || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+const meme = document.querySelector('#meme');
+const clip = meme.querySelector('video');
+document.querySelectorAll('.story').forEach(link => {
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    meme.showModal();
+    previews.refresh();
+    // Leave playback to the native controls if motion is reduced or autoplay is blocked.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) clip.play().catch(() => {});
+  });
 });
+meme.addEventListener('close', () => {
+  clip.pause();
+  clip.currentTime = 0;
+  previews.refresh();
+});
+for (const panel of [dialog,meme]) {
+  panel.querySelector('button[autofocus]').onclick = () => panel.close();
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const bounds = panel.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right
+        || event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
+  });
+}
 
 function setCompact(enabled) {
   archive.classList.toggle('compact', enabled);
@@ -483,7 +503,7 @@ search.addEventListener('input', () => renderArchive(true));
 language.addEventListener('change', () => renderArchive(true));
 document.addEventListener('keydown', event => {
   if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey
-      || dialog.open || event.target.matches('input,select,textarea,[contenteditable]')) return;
+      || dialog.open || meme.open || event.target.matches('input,select,textarea,[contenteditable]')) return;
   event.preventDefault();
   search.focus();
 });
@@ -496,10 +516,11 @@ refresh.hidden = false;
 if (cached) updated(cached.time);
 else showStatus('loading','Проверяю GitHub…','');
 function checkUpdates() {
-  if (!document.hidden && !dialog.open && Date.now() >= nextCheck) sync(false);
+  if (!document.hidden && !dialog.open && !meme.open && Date.now() >= nextCheck) sync(false);
 }
 setInterval(checkUpdates, 5000);
 document.addEventListener('visibilitychange', checkUpdates);
 dialog.addEventListener('close', checkUpdates);
+meme.addEventListener('close', checkUpdates);
 window.addEventListener('online', () => sync(false));
 checkUpdates();
