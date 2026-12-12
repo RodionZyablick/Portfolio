@@ -31,7 +31,7 @@ const visibleCovers = new IntersectionObserver(entries => {
     if (repo) updateCover(repo, thumb);
   }
 }, {rootMargin:'120px'});
-const cacheKey = 'portfolio-github-v2:' + owner;
+const cacheKey = 'portfolio-github-v3:' + owner;
 const cached = readCache();
 const pollInterval = 3 * 60 * 1000;
 let nextCheck = (cached?.time || 0) + pollInterval;

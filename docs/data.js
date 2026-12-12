@@ -1,6 +1,16 @@
 window.portfolioData = {
   "repos": [
     {
+      "name": "Berserk",
+      "description": null,
+      "language": "HTML",
+      "homepage": "https://rodionzyablick.github.io/Berserk/",
+      "has_pages": true,
+      "html_url": "https://github.com/RodionZyablick/Berserk",
+      "default_branch": "main",
+      "updated_at": "2026-12-12T21:33:20Z"
+    },
+    {
       "name": "Black-Hole-Console-fun-project-",
       "description": null,
       "language": "JavaScript",
@@ -201,6 +211,19 @@ window.portfolioData = {
     }
   ],
   "curated": {
+    "Berserk": {
+      "title": "Берсерк",
+      "kind": "Интерактивный сайт",
+      "summary": "Путь Гатса в десяти главах по манге Кэнтаро Миуры. При прокрутке меняются иллюстрации, свет и музыка.",
+      "detail": "Бехелит и шлем берсерка можно вращать мышью или пальцем. Обе 3D-модели созданы на Three.js. В каждой главе свой эффект, от искр над полем боя до лепестков на острове эльфов.",
+      "images": [
+        {
+          "src": "media/Berserk.jpg",
+          "alt": "Главная страница «Берсерка» с Гатсом на фоне багрового солнца",
+          "label": "Пролог «Путь Чёрного мечника»"
+        }
+      ]
+    },
     "Black-Hole-Console-fun-project-": {
       "title": "Из пыли",
       "kind": "Эксперимент",

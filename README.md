@@ -6,6 +6,7 @@
 
 | Проект | Что делает |
 | --- | --- |
+| [Берсерк](https://rodionzyablick.github.io/Berserk/) | Интерактивная история Гатса в десяти главах с иллюстрациями, музыкой и 3D-моделями. |
 | [Экран-помощник](https://github.com/RodionZyablick/Pomoshnik) | Помогает разобраться в незнакомом интерфейсе по снимку экрана. |
 | [Monitor Bot](https://github.com/RodionZyablick/sysadmin-monitor-bot) | Следит за ресурсами системы и сообщает о сбоях и восстановлении. |
 | [SCRIBO](https://github.com/RodionZyablick/SCRIBO-voice-notes) | Голосовые заметки с распознаванием, редактором и переводом. |
