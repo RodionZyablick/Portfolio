@@ -7,6 +7,15 @@ window.portfolioData = {
   ],
   "repos": [
     {
+      "name": "Killshot-",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-14T08:38:19Z",
+      "has_pages": true,
+      "html_url": "https://github.com/RodionZyablick/Killshot-"
+    },
+    {
       "name": "Berserk",
       "default_branch": "main",
       "language": "HTML",
@@ -260,6 +269,20 @@ window.portfolioData = {
     }
   ],
   "curated": {
+    "Killshot-": {
+      "title": "Killshot",
+      "kind": "Интерактивный клип",
+      "summary": "Рисуй светом под музыку Magdalena Bay, поворачивай сердце и меняй цвет сцены.",
+      "detail": "Слова летят в такт вокалу в 28-секундном фрагменте Killshot (Slowed + Reverb). Зажми экран для импульса. Включи повтор, и твои линии появятся в те же моменты. На слабых устройствах браузер выбирает ракурс из 64 изображений модели.",
+      "images": [
+        {
+          "src": "media/killshot.jpg",
+          "alt": "Рубиновое сердце и белая надпись Killshot",
+          "label": "Killshot"
+        }
+      ],
+      "motion": "media/killshot.mp4"
+    },
     "Berserk": {
       "title": "Берсерк",
       "kind": "Интерактивный сайт",
