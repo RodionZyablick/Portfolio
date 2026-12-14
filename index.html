@@ -13,16 +13,16 @@
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css?v=6">
 <link rel="stylesheet" href="base.css?v=6">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="stylesheet" href="studio.css?v=6">
 <script src="theme.js?v=6"></script>
-<script src="data.js?v=6" defer></script>
+<script src="data.js?v=7" defer></script>
 <script src="carousel.js?v=6" defer></script>
 <script src="previews.js?v=6" defer></script>
 <script src="cat-face.js?v=6" defer></script>
 <script src="purr.js?v=6" defer></script>
 <script src="knight.js?v=6" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -92,13 +92,13 @@
     <div class="section-head">
       <h2 id="featured"><svg class="star"><use href="#star"/></svg>Избранные проекты</h2>
       <div class="controls" hidden>
-        <span id="position" aria-live="polite">1 из 4</span>
+        <span id="position" aria-live="polite">1 из 5</span>
         <button id="prev" class="round" aria-label="Предыдущий проект" disabled><svg class="left"><use href="#arrow"/></svg></button>
         <button id="next" class="round" aria-label="Следующий проект"><svg><use href="#arrow"/></svg></button>
       </div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Избранные проекты">
-      <article class="slide berserk" aria-label="1 из 4">
+      <article class="slide berserk" aria-label="1 из 5">
         <div class="case-copy">
           <small>Интерактивный сайт</small>
           <h2>Берсерк</h2>
@@ -114,7 +114,23 @@
           </a>
         </div>
       </article>
-      <article class="slide helper" aria-label="2 из 4">
+      <article class="slide killshot" id="killshot" aria-label="2 из 5">
+        <div class="case-copy">
+          <small>Интерактивный клип</small>
+          <h2>Killshot</h2>
+          <p>Сердце бьётся в такт музыке Magdalena Bay. Рисуй светом под трек и включи повтор, чтобы увидеть свои линии в том же ритме.</p>
+          <div class="case-actions">
+            <a class="btn" href="https://rodionzyablick.github.io/Killshot-/">Запустить клип <svg><use href="#diagonal"/></svg></a>
+            <a class="text-link" href="https://github.com/RodionZyablick/Killshot-" data-open-project="Killshot-">О проекте</a>
+          </div>
+        </div>
+        <div class="preview">
+          <a class="case-img" href="https://rodionzyablick.github.io/Killshot-/" aria-label="Открыть интерактивный клип Killshot">
+            <img loading="lazy" src="media/killshot.jpg" width="960" height="600" alt="Рубиновое сердце в хромированной проволоке и надпись Killshot">
+          </a>
+        </div>
+      </article>
+      <article class="slide helper" aria-label="3 из 5">
         <div class="case-copy">
           <small>Веб-приложение</small>
           <h2>Экран-помощник</h2>
@@ -130,7 +146,7 @@
           </a>
         </div>
       </article>
-      <article class="slide monitor" aria-label="3 из 4">
+      <article class="slide monitor" aria-label="4 из 5">
         <div class="case-copy">
           <small>Telegram-бот</small>
           <h2>Monitor Bot</h2>
@@ -146,7 +162,7 @@
           </a>
         </div>
       </article>
-      <article class="slide scribo" aria-label="4 из 4">
+      <article class="slide scribo" aria-label="5 из 5">
         <div class="case-copy">
           <small>Голосовые заметки</small>
           <h2>SCRIBO</h2>
@@ -166,7 +182,7 @@
   </section>
   <section class="wrap" id="archive" aria-labelledby="archive-title">
     <div class="section-head">
-      <h2 id="archive-title">Все проекты <span id="count" aria-live="polite">28</span></h2>
+      <h2 id="archive-title">Все проекты <span id="count" aria-live="polite">29</span></h2>
       <div class="sync">
         <span role="status" id="sync-status"></span>
         <button id="refresh" class="round" aria-label="Обновить с GitHub" title="Обновить с GitHub" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-5l2 2m0-5v5h-5m6 5a9 9 0 0 1-15 5l-2-2m0 5v-5h5"/></svg></button>
@@ -188,6 +204,7 @@
       </div>
     </div>
     <ul class="repo-list" id="repos">
+      <li class="repo"><a href="https://rodionzyablick.github.io/Killshot-/" data-open-project="Killshot-"><span class="cover"><img class="thumb" loading="lazy" src="media/killshot.jpg" alt=""></span><strong>Killshot</strong></a><span class="summary">Интерактивный клип Magdalena Bay. Рисуй светом под музыку, поворачивай сердце и меняй цвет сцены.</span><small>JavaScript</small></li>
       <li class="repo"><a href="https://rodionzyablick.github.io/Berserk/" data-open-project="Berserk"><span class="cover"><img class="thumb" loading="lazy" src="media/Berserk.jpg" alt=""></span><strong>Берсерк</strong></a><span class="summary">Путь Гатса в десяти главах по манге Кэнтаро Миуры. При прокрутке меняются иллюстрации, свет и музыка.</span><small>HTML</small></li>
       <li class="repo"><a href="https://github.com/RodionZyablick/velvet-beauty" data-open-project="velvet-beauty"><span class="cover"><img class="thumb" loading="lazy" src="media/velvet-beauty.webp" alt=""></span><strong>Velvet</strong></a><span class="summary">Сайт для бьюти-студии с галереей работ и подборкой образов.</span><small>CSS</small></li>
       <li class="repo"><a href="https://github.com/RodionZyablick/Zyabick-Studio-Desktop" data-open-project="Zyabick-Studio-Desktop"><span class="cover"><img class="thumb" loading="lazy" src="media/studio.svg" alt=""></span><strong>Zyabick Studio</strong></a><span class="summary">Настольный редактор вертикальных роликов с субтитрами, предпросмотром и экспортом через FFmpeg.</span><small>Python</small></li>

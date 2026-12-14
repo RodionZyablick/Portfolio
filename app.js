@@ -15,7 +15,7 @@ const grid = document.querySelector('#grid');
 const dialog = document.querySelector('#project');
 const content = document.querySelector('#project-content');
 const mediaCache = new Map();
-const cacheKey = 'portfolio-github-v4:' + owner;
+const cacheKey = 'portfolio-github-v5:' + owner;
 const pollInterval = 60000;
 const batchSize = 9;
 const maxPages = 10;
@@ -57,7 +57,7 @@ function projectUrl(name) {
 }
 
 function demoUrl(repo) {
-  if (!repo.has_pages && repo.name !== 'Berserk') return '';
+  if (!repo.has_pages && !['Berserk', 'Killshot-'].includes(repo.name)) return '';
   const host = owner.toLowerCase() + '.github.io';
   return 'https://' + host + '/' + (repo.name.toLowerCase() === host ? '' : repo.name + '/');
 }
@@ -509,6 +509,8 @@ document.addEventListener('keydown', event => {
 });
 refresh.addEventListener('click', () => sync());
 previews.add(document.querySelector('.berserk .preview'), curated.Berserk.motion);
+previews.add(document.querySelector('.killshot .preview'), curated['Killshot-'].motion);
+document.querySelectorAll('.slide:not(.active) .playback').forEach(button => { button.tabIndex = -1; });
 updateLanguages();
 renderArchive();
 document.querySelector('#filters').hidden = false;
