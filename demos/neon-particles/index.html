@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор Неонових Частинок</title>
+
+
+
+    <style>/* Загальні стилі та шрифти */
+:root {
+    --bg-dark: #0a0a0a; /* Дуже темний фон */
+    --text-light: #e0e0e0;
+    --neon-blue: #00e0ff; /* Основний неоновий колір */
+    --neon-green: #00ff80; /* Додатковий неоновий колір */
+    --neon-purple: #ae00ff; /* Ще один неоновий колір */
+    --control-bg: rgba(20, 20, 20, 0.7); /* Фон для панелі керування */
+    --control-border: 1px solid rgba(0, 224, 255, 0.3);
+}
+
+body {
+    margin: 0;
+    overflow: hidden; /* Важливо: приховуємо скролбари, оскільки Canvas займатиме весь екран */
+    background-color: var(--bg-dark);
+    font-family: 'Share Tech Mono', monospace; /* Цифровий шрифт для основного тексту */
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Заголовок та елементи керування */
+.header {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10; /* Щоб був поверх Canvas */
+    text-align: center;
+    padding: 20px 30px;
+    background-color: var(--control-bg);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.4); /* Неонове сяйво */
+    border: var(--control-border);
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif; /* Футуристичний шрифт для заголовка */
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px rgba(0, 224, 255, 0.6);
+    margin-bottom: 10px;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+}
+
+p {
+    font-size: 1.1em;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Для адаптивності */
+}
+
+button {
+    background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+    color: var(--bg-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(0, 255, 128, 0.5);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 255, 128, 0.8), 0 0 25px rgba(0, 224, 255, 0.5);
+}
+
+label {
+    font-size: 1em;
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px rgba(0, 224, 255, 0.5);
+}
+
+input[type="range"] {
+    -webkit-appearance: none; /* Видалити стандартний вигляд */
+    appearance: none;
+    width: 150px;
+    height: 8px;
+    background: var(--bg-dark);
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+    border-radius: 5px;
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 5px rgba(0, 224, 255, 0.5);
+}
+
+input[type="range"]:hover {
+    opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--neon-green), var(--neon-purple));
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 128, 0.7);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--neon-green), var(--neon-purple));
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 128, 0.7);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* CANVAS */
+#neonCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Переконатися, що він під заголовком */
+    background-color: var(--bg-dark); /* Якщо хочемо, щоб фон Canvas не був прозорим */
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .header {
+        top: 10px;
+        width: 90%;
+        padding: 15px 20px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    p {
+        font-size: 0.9em;
+    }
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    input[type="range"] {
+        width: 100px;
+    }
+}
+canvas{touch-action:none}.demo-back{display:inline-block;color:#b4fcff;font-size:.8rem;margin-bottom:.2rem}:focus-visible{outline:2px solid #74edf9;outline-offset:4px}</style>
+</head>
+<body>
+
+    <div class="header">
+        <a class="demo-back" href="../../">← Портфоліо</a>
+        <h1>Генератор Неонових Частинок</h1>
+        <p>Малюйте мишею або пальцем. Змінюйте режим і щільність, щоб керувати частинками.</p>
+        <div class="controls">
+            <button id="clearCanvas">Очистити</button>
+
+						<label for="interactionMode">Режим взаємодії:</label>
+            <select id="interactionMode">
+                <option value="emit">Випромінювання</option>
+                <option value="repel">Відштовхування</option>
+                <option value="attract">Притяжіння</option> 
+							</select>
+
+            <label for="particleDensity">Щільність:</label>
+            <input type="range" id="particleDensity" min="1" max="10" value="3">
+
+            <label for="maxParticles">Макс. частинок:</label>
+            <input type="range" id="maxParticles" min="100" max="5000" value="1500" step="100">
+
+            
+        </div>
+    </div>
+
+    <canvas id="neonCanvas"></canvas>
+
+    <script>document.addEventListener('DOMContentLoaded', () => {
+    const canvas = document.getElementById('neonCanvas');
+    const ctx = canvas.getContext('2d');
+    const clearButton = document.getElementById('clearCanvas');
+    const densitySlider = document.getElementById('particleDensity');
+    const interactionModeSelect = document.getElementById('interactionMode');
+    const maxParticlesSlider = document.getElementById('maxParticles');
+
+    let particles = [];
+    const particlePool = [];
+    const MAX_PARTICLES_DEFAULT = 1500;
+    let maxParticles = MAX_PARTICLES_DEFAULT;
+
+    let mouse = {
+        x: undefined,
+        y: undefined,
+        isMoving: false,
+        down: false
+    };
+    let interactionMode = 'emit'; // 'emit', 'repel', 'attract'
+
+    // --- 1. Налаштування розміру Canvas та обробники зміни розміру ---
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        // Забезпечуємо очищення і перемалювання при зміні розміру
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(p => p.active); // Видаляємо неактивні частинки з масиву
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // --- 2. Відстеження руху миші та кліків ---
+    canvas.addEventListener('pointermove', (event) => {
+        mouse.x = event.x;
+        mouse.y = event.y;
+        mouse.isMoving = true;
+        clearTimeout(mouse.moveTimeout);
+        mouse.moveTimeout = setTimeout(() => {
+            mouse.isMoving = false;
+        }, 100);
+
+        if (interactionMode === 'emit') {
+            createParticles(densitySlider.value);
+        }
+    });
+
+    canvas.addEventListener('pointerdown', (event) => {
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+        mouse.down = true;
+        if (interactionMode === 'emit') {
+            createParticles(densitySlider.value * 3);
+        }
+    });
+
+    window.addEventListener('pointerup', () => {
+        mouse.down = false;
+    });
+
+    window.addEventListener('pointercancel', () => { mouse.down = false; });
+
+    // --- 3. Клас Particle (Частинка) з пулінгом та градієнтом ---
+    class Particle {
+        constructor() {
+            this.active = false;
+            this.x = 0;
+            this.y = 0;
+            this.size = 0;
+            this.speedX = 0;
+            this.speedY = 0;
+            this.baseColor = ''; // Базовий колір для градієнта
+            this.alpha = 0;
+            this.lifespan = 0;
+            this.initialLifespan = 0;
+            this.friction = 0.97; // Трохи більше тертя
+        }
+
+        init(x, y, color) {
+            this.active = true;
+            this.x = x;
+            this.y = y;
+            this.size = Math.random() * 4 + 1.5; // Розмір від 1.5 до 5.5
+            this.speedX = Math.random() * 4 - 2;
+            this.speedY = Math.random() * 4 - 2;
+            this.baseColor = color; // Зберігаємо базовий колір
+            this.alpha = 1;
+            this.lifespan = Math.random() * 100 + 60; // Термін життя (60-160 кадрів)
+            this.initialLifespan = this.lifespan;
+        }
+
+        update() {
+            if (!this.active) return;
+
+            this.speedX *= this.friction;
+            this.speedY *= this.friction;
+
+            this.x += this.speedX;
+            this.y += this.speedY;
+            this.lifespan--;
+
+            this.alpha = this.lifespan / this.initialLifespan;
+            if (this.alpha < 0) this.alpha = 0;
+
+            if (this.lifespan <= 0) {
+                this.active = false;
+            }
+        }
+
+        draw() {
+            if (!this.active) return;
+
+            // Створюємо радіальний градієнт для неонового ефекту
+            const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+            gradient.addColorStop(0, `rgba(${this.baseColor}, ${this.alpha})`); // Яскравіший центр
+            gradient.addColorStop(0.7, `rgba(${this.baseColor}, ${this.alpha * 0.5})`); // Перехід до напівпрозорого
+            gradient.addColorStop(1, `rgba(${this.baseColor}, 0)`); // Прозорі краї
+
+            ctx.globalAlpha = 1; // Alpha вже в градієнті
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ефект світіння (тінь для глоу)
+            ctx.shadowBlur = this.size * 3 + 8; // Сильніше розмиття
+            ctx.shadowColor = `rgba(${this.baseColor}, ${this.alpha * 0.8})`; // Колір тіні з прозорістю
+        }
+    }
+
+    // Функція для отримання випадкового неонового кольору (RGB-компоненти)
+    // Canvas краще працює з RGB/RGBA, ніж з CSS-змінними напряму.
+    function getRandomNeonColorRGB() {
+        const colors = [
+            '0, 224, 255',   // Neon Blue
+            '0, 255, 128',   // Neon Green
+            '174, 0, 255',   // Neon Purple
+            '255, 0, 224',   // Neon Pink
+            '255, 255, 0'    // Neon Yellow (New!)
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // --- 4. Функції для роботи з пулом частинок ---
+    function getParticle(x, y, color) {
+        if (particlePool.length > 0) {
+            const p = particlePool.pop();
+            p.init(x, y, color);
+            return p;
+        } else {
+            // Якщо пул порожній і ми вже перевищили макс. частинок, то не створюємо нових
+            if (particles.filter(p => p.active).length >= maxParticles) {
+                return null; // Повертаємо null, щоб не створювати зайвих
+            }
+            const p = new Particle();
+            p.init(x, y, color);
+            return p;
+        }
+    }
+
+    function returnParticleToPool(particle) {
+        particle.active = false;
+        particlePool.push(particle);
+    }
+
+    function createParticles(count) {
+        for (let i = 0; i < count; i++) {
+            const color = getRandomNeonColorRGB();
+            const newParticle = getParticle(mouse.x, mouse.y, color);
+            if (newParticle) { // Перевіряємо, чи отримали ми частинку з пулу/створили
+                particles.push(newParticle);
+            }
+        }
+    }
+
+    // --- 5. Анімаційний Цикл (Game Loop) ---
+    function animate() {
+        // Очищаємо Canvas з ефектом "сліду"
+        // Контролюємо прозорість для ефекту залишкового сліду
+        ctx.fillStyle = `rgba(10, 10, 10, ${parseFloat(densitySlider.value) * 0.005 + 0.04})`; // Трохи менше прозорості за замовчуванням
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.shadowBlur = 0;
+        ctx.shadowColor = 'transparent';
+
+        // Проходимо по всіх частинках
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (p.active) {
+                p.update();
+
+                // Взаємодія з мишею для режимів 'repel' та 'attract'
+                if (mouse.x !== undefined && mouse.y !== undefined) {
+                    const dx = p.x - mouse.x;
+                    const dy = p.y - mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const interactionRadius = 150; // Радіус взаємодії
+                    const force = 0.08; // Сила взаємодії
+
+                    if (distance < interactionRadius && distance > 0) {
+                        const normalX = dx / distance;
+                        const normalY = dy / distance;
+
+                        if (interactionMode === 'repel') {
+                            p.speedX += normalX * force * 1.5; // Сильніше відштовхування
+                            p.speedY += normalY * force * 1.5;
+                        } else if (interactionMode === 'attract') {
+                            p.speedX -= normalX * force; // Притягуємо
+                            p.speedY -= normalY * force;
+                        }
+                    }
+                }
+                p.draw(); // Малюємо після оновлення та взаємодії
+            }
+        }
+
+        // Очищаємо масив від неактивних частинок
+        // Це робиться в кінці, щоб не модифікувати масив під час ітерації
+        // та ефективніше видаляти "мертві" частинки.
+        particles = particles.filter(p => p.active);
+
+        // Поповнюємо пул, якщо частинок менше maxParticles, і пул не повний
+        while (particles.length + particlePool.length < maxParticles) {
+             particlePool.push(new Particle());
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // --- 6. Обробники для елементів керування ---
+    clearButton.addEventListener('click', () => {
+        particles = [];
+        particlePool.length = 0; // Очищаємо пул
+        // Додаємо частинки в пул за замовчуванням, щоб анімація не починалася з нуля
+        for (let i = 0; i < MAX_PARTICLES_DEFAULT; i++) {
+            particlePool.push(new Particle());
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    densitySlider.addEventListener('input', () => {
+        // Значення слайдера впливає на createParticles та прозорість фону
+    });
+
+    maxParticlesSlider.addEventListener('input', (event) => {
+        maxParticles = parseInt(event.target.value);
+        // Обрізаємо масив particles, якщо нове maxParticles менше поточного
+        if (particles.length > maxParticles) {
+            const toRemove = particles.length - maxParticles;
+            for (let i = 0; i < toRemove; i++) {
+                const p = particles.pop(); // Видаляємо з кінця
+                returnParticleToPool(p);
+            }
+        }
+    });
+
+    interactionModeSelect.addEventListener('change', (event) => {
+        interactionMode = event.target.value;
+    });
+
+    // Ініціалізуємо пул частинок при старті
+    for (let i = 0; i < MAX_PARTICLES_DEFAULT; i++) {
+        particlePool.push(new Particle());
+    }
+});</script>
+</body>
+</html>
