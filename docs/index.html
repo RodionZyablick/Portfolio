@@ -13,16 +13,16 @@
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css?v=6">
 <link rel="stylesheet" href="base.css?v=6">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <link rel="stylesheet" href="studio.css?v=6">
 <script src="theme.js?v=6"></script>
-<script src="data.js?v=7" defer></script>
+<script src="data.js?v=8" defer></script>
 <script src="carousel.js?v=6" defer></script>
 <script src="previews.js?v=6" defer></script>
 <script src="cat-face.js?v=6" defer></script>
 <script src="purr.js?v=6" defer></script>
 <script src="knight.js?v=6" defer></script>
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -92,13 +92,29 @@
     <div class="section-head">
       <h2 id="featured"><svg class="star"><use href="#star"/></svg>Избранные проекты</h2>
       <div class="controls" hidden>
-        <span id="position" aria-live="polite">1 из 5</span>
+        <span id="position" aria-live="polite">1 из 6</span>
         <button id="prev" class="round" aria-label="Предыдущий проект" disabled><svg class="left"><use href="#arrow"/></svg></button>
         <button id="next" class="round" aria-label="Следующий проект"><svg><use href="#arrow"/></svg></button>
       </div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Избранные проекты">
-      <article class="slide berserk" aria-label="1 из 5">
+      <article class="slide tokyo" id="tokyo-ghoul" aria-label="1 из 6">
+        <div class="case-copy">
+          <small>Интерактивная манга</small>
+          <h2>Токийский гуль</h2>
+          <p>От чашки кофе в «Антейку» до поля белых цветов. Листай 24 главы глазами Канеки, включи звук и загляни в его дневник.</p>
+          <div class="case-actions">
+            <a class="btn" href="demos/tokyo-ghoul/">Открыть сайт <svg><use href="#diagonal"/></svg></a>
+            <a class="text-link" href="https://github.com/RodionZyablick/tokyo-ghoul" data-open-project="tokyo-ghoul">О проекте</a>
+          </div>
+        </div>
+        <div class="preview">
+          <a class="case-img" href="demos/tokyo-ghoul/" aria-label="Открыть сайт «Токийский гуль»">
+            <img src="media/tokyo-ghoul.jpg" width="1440" height="900" alt="Канеки с красным глазом на обложке Tokyo Ghoul">
+          </a>
+        </div>
+      </article>
+      <article class="slide berserk" aria-label="2 из 6">
         <div class="case-copy">
           <small>Интерактивный сайт</small>
           <h2>Берсерк</h2>
@@ -110,11 +126,11 @@
         </div>
         <div class="preview">
           <a class="case-img" href="https://rodionzyablick.github.io/Berserk/" aria-label="Открыть сайт «Берсерк»">
-            <img src="media/Berserk.jpg" width="1440" height="900" alt="Заставка «Берсерка» с Гатсом на фоне багрового солнца">
+            <img loading="lazy" src="media/Berserk.jpg" width="1440" height="900" alt="Заставка «Берсерка» с Гатсом на фоне багрового солнца">
           </a>
         </div>
       </article>
-      <article class="slide killshot" id="killshot" aria-label="2 из 5">
+      <article class="slide killshot" id="killshot" aria-label="3 из 6">
         <div class="case-copy">
           <small>Интерактивный клип</small>
           <h2>Killshot</h2>
@@ -130,7 +146,7 @@
           </a>
         </div>
       </article>
-      <article class="slide helper" aria-label="3 из 5">
+      <article class="slide helper" aria-label="4 из 6">
         <div class="case-copy">
           <small>Веб-приложение</small>
           <h2>Экран-помощник</h2>
@@ -146,7 +162,7 @@
           </a>
         </div>
       </article>
-      <article class="slide monitor" aria-label="4 из 5">
+      <article class="slide monitor" aria-label="5 из 6">
         <div class="case-copy">
           <small>Telegram-бот</small>
           <h2>Monitor Bot</h2>
@@ -162,7 +178,7 @@
           </a>
         </div>
       </article>
-      <article class="slide scribo" aria-label="5 из 5">
+      <article class="slide scribo" aria-label="6 из 6">
         <div class="case-copy">
           <small>Голосовые заметки</small>
           <h2>SCRIBO</h2>
@@ -182,7 +198,7 @@
   </section>
   <section class="wrap" id="archive" aria-labelledby="archive-title">
     <div class="section-head">
-      <h2 id="archive-title">Все проекты <span id="count" aria-live="polite">29</span></h2>
+      <h2 id="archive-title">Все проекты <span id="count" aria-live="polite">30</span></h2>
       <div class="sync">
         <span role="status" id="sync-status"></span>
         <button id="refresh" class="round" aria-label="Обновить с GitHub" title="Обновить с GitHub" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-5l2 2m0-5v5h-5m6 5a9 9 0 0 1-15 5l-2-2m0 5v-5h5"/></svg></button>
@@ -204,6 +220,7 @@
       </div>
     </div>
     <ul class="repo-list" id="repos">
+      <li class="repo"><a href="demos/tokyo-ghoul/" data-open-project="tokyo-ghoul"><span class="cover"><img class="thumb" loading="lazy" src="media/tokyo-ghoul.jpg" alt=""></span><strong>Токийский гуль</strong></a><span class="summary">История Кена Канеки в 24 главах по манге Суи Исиды. Листай сцены и читай дневник героя.</span><small>JavaScript</small></li>
       <li class="repo"><a href="https://rodionzyablick.github.io/Killshot-/" data-open-project="Killshot-"><span class="cover"><img class="thumb" loading="lazy" src="media/killshot.jpg" alt=""></span><strong>Killshot</strong></a><span class="summary">Интерактивный клип Magdalena Bay. Рисуй светом под музыку, поворачивай сердце и меняй цвет сцены.</span><small>JavaScript</small></li>
       <li class="repo"><a href="https://rodionzyablick.github.io/Berserk/" data-open-project="Berserk"><span class="cover"><img class="thumb" loading="lazy" src="media/Berserk.jpg" alt=""></span><strong>Берсерк</strong></a><span class="summary">Путь Гатса в десяти главах по манге Кэнтаро Миуры. При прокрутке меняются иллюстрации, свет и музыка.</span><small>HTML</small></li>
       <li class="repo"><a href="https://github.com/RodionZyablick/velvet-beauty" data-open-project="velvet-beauty"><span class="cover"><img class="thumb" loading="lazy" src="media/velvet-beauty.webp" alt=""></span><strong>Velvet</strong></a><span class="summary">Сайт для бьюти-студии с галереей работ и подборкой образов.</span><small>CSS</small></li>

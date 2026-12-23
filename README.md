@@ -1,11 +1,12 @@
 # [Портфолио Родиона](https://rodionzyablick.github.io/Portfolio/)
 
-Интерактивные сайты, приложения, игры и инструменты автоматизации. В избранном — пять работ, ниже — каталог публичных проектов с GitHub.
+Интерактивные сайты, приложения, игры и инструменты автоматизации. В избранном — шесть работ, ниже — каталог публичных проектов с GitHub.
 
 ## Избранные работы
 
 | Проект | Что делает |
 | --- | --- |
+| [Токийский гуль](https://rodionzyablick.github.io/Portfolio/demos/tokyo-ghoul/) | История Канеки в 24 главах с дневником, анимацией и синтезированным звуком. [Код](https://github.com/RodionZyablick/tokyo-ghoul) |
 | [Берсерк](https://rodionzyablick.github.io/Berserk/) | Интерактивная история Гатса в десяти главах с иллюстрациями, музыкой и 3D-моделями. |
 | [Killshot](https://rodionzyablick.github.io/Killshot-/) | Интерактивный клип под музыку Magdalena Bay. Световые линии повторяют движения зрителя в такт треку. |
 | [Экран-помощник](https://github.com/RodionZyablick/Pomoshnik) | Помогает разобраться в незнакомом интерфейсе по снимку экрана. |
@@ -13,6 +14,8 @@
 | [SCRIBO](https://github.com/RodionZyablick/SCRIBO-voice-notes) | Голосовые заметки с распознаванием, редактором и переводом. |
 
 [![Первый экран «Берсерка»](docs/media/Berserk.jpg)](https://rodionzyablick.github.io/Berserk/)
+
+[![Поле цветов](docs/media/tokyo-ghoul-21.jpg)](https://rodionzyablick.github.io/Portfolio/demos/tokyo-ghoul/#flowers)
 
 ## Как устроен сайт
 
@@ -24,6 +27,8 @@
 - По умолчанию включена тёмная тема. Выбранная тема, вид каталога и последняя успешная загрузка сохраняются в браузере. Если JavaScript отключён, остаются ссылки и статический каталог.
 
 ### Источники
+
+- «Токийский гуль» — фан-проект по манге Суи Исиды. [Источники иллюстраций](docs/demos/tokyo-ghoul/sources.html). Превью записано в браузере. В `docs/demos/tokyo-ghoul/` размещена статическая сборка из [репозитория проекта](https://github.com/RodionZyablick/tokyo-ghoul).
 
 - [Мурчание кота Берти](https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg) записал Jim Mowatt и передал в общественное достояние. Для сайта подготовлен короткий зацикленный фрагмент.
 - [Cat Flashbang](https://tenor.com/view/cat-flashbang-petcube-white-flash-gif-12971472902283574335) — запись с камеры Petcube, опубликованная Mirghiti на Tenor. Видео и звук мурчания хранятся на сайте и загружаются при взаимодействии.

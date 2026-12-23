@@ -7,6 +7,15 @@ window.portfolioData = {
   ],
   "repos": [
     {
+      "name": "tokyo-ghoul",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "description": null,
+      "pushed_at": "2026-12-23T20:38:29Z",
+      "has_pages": false,
+      "html_url": "https://github.com/RodionZyablick/tokyo-ghoul"
+    },
+    {
       "name": "Killshot-",
       "default_branch": "main",
       "language": "JavaScript",
@@ -269,6 +278,40 @@ window.portfolioData = {
     }
   ],
   "curated": {
+    "tokyo-ghoul": {
+      "title": "Токийский гуль",
+      "kind": "Интерактивная манга",
+      "summary": "История Кена Канеки в 24 главах по манге Суи Исиды. Листай сцены и читай дневник героя.",
+      "detail": "В каждой главе свой переход. На мосту капли стекают по стеклу, в тоннеле отражается свет, в поле ветер качает цветы. Движение и свет рисуются на Canvas, цепи собраны в Three.js, звук синтезируется в браузере. Включи его значком волны. Сюжет раскрывает финал первой части.",
+      "images": [
+        {
+          "src": "media/tokyo-ghoul.jpg",
+          "alt": "Канеки на тёмном фоне под падающими лепестками",
+          "label": "01 · Пролог"
+        },
+        {
+          "src": "media/tokyo-ghoul-05.jpg",
+          "alt": "Открытый красный глаз Канеки",
+          "label": "05 · Первый голод"
+        },
+        {
+          "src": "media/tokyo-ghoul-17.jpg",
+          "alt": "Тоука и Канеки на мосту в дождь",
+          "label": "17 · Мост"
+        },
+        {
+          "src": "media/tokyo-ghoul-21.jpg",
+          "alt": "Канеки и Арима среди белых цветов",
+          "label": "21 · Поле цветов"
+        },
+        {
+          "src": "media/tokyo-ghoul-22.jpg",
+          "alt": "Рывок к Ариме через поле",
+          "label": "22 · Хочу жить"
+        }
+      ],
+      "motion": "media/tokyo-ghoul.mp4"
+    },
     "Killshot-": {
       "title": "Killshot",
       "kind": "Интерактивный клип",
