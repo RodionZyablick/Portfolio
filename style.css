@@ -15,6 +15,8 @@
   color:#fff; scroll-snap-align:start; padding:clamp(24px,3.3vw,48px);
   background:radial-gradient(ellipse at 86% 80%,#611e19,transparent 64%),#191818;
 }
+.tokyo { scroll-margin-top:114px; --tint:#ff8591; background:radial-gradient(ellipse at 74% 102%,#630e1d,transparent 66%),#100d10 }
+.tokyo .case-copy h2 { max-width:7.3em; line-height:.98 }
 .killshot { scroll-margin-top:100px; --tint:#ff94a3; background:radial-gradient(ellipse at 85% 85%,#630520,transparent 70%),#160b11 }
 .helper { --tint:#98bfff; background:linear-gradient(113deg,#101c33,#334f7d) }
 .monitor { --tint:#5de9b7; background:linear-gradient(110deg,#0d2528,#195157) }

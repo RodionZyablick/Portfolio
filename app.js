@@ -15,7 +15,7 @@ const grid = document.querySelector('#grid');
 const dialog = document.querySelector('#project');
 const content = document.querySelector('#project-content');
 const mediaCache = new Map();
-const cacheKey = 'portfolio-github-v5:' + owner;
+const cacheKey = 'portfolio-github-v6:' + owner;
 const pollInterval = 60000;
 const batchSize = 9;
 const maxPages = 10;
@@ -57,6 +57,7 @@ function projectUrl(name) {
 }
 
 function demoUrl(repo) {
+  if (repo.name === 'tokyo-ghoul') return 'demos/tokyo-ghoul/';
   if (!repo.has_pages && !['Berserk', 'Killshot-'].includes(repo.name)) return '';
   const host = owner.toLowerCase() + '.github.io';
   return 'https://' + host + '/' + (repo.name.toLowerCase() === host ? '' : repo.name + '/');
@@ -393,6 +394,7 @@ function renderProject(repo) {
     const visit = link('Открыть сайт', demo, 'btn');
     visit.append(icon('diagonal'));
     actions.append(visit);
+    if (repo.name === 'tokyo-ghoul') actions.append(link('Поле цветов', demo + '#flowers', 'text-link'));
   }
   actions.append(link('Репозиторий', projectUrl(repo.name), 'text-link'));
   actions.append(link('README', projectUrl(repo.name) + '#readme', 'text-link'));
@@ -414,6 +416,8 @@ async function openProject(repo, trigger) {
   dialog.showModal();
   dialog.scrollTop = 0;
   previews.refresh();
+  // The local gallery contains full-res stills. Keep the large GIFs in the linked README.
+  if (repo.name === 'tokyo-ghoul') return;
   const timer = setTimeout(() => controller.abort(), 9000);
   try {
     const result = await getMedia(repo, controller.signal);
@@ -508,6 +512,7 @@ document.addEventListener('keydown', event => {
   search.focus();
 });
 refresh.addEventListener('click', () => sync());
+previews.add(document.querySelector('.tokyo .preview'), curated['tokyo-ghoul'].motion);
 previews.add(document.querySelector('.berserk .preview'), curated.Berserk.motion);
 previews.add(document.querySelector('.killshot .preview'), curated['Killshot-'].motion);
 document.querySelectorAll('.slide:not(.active) .playback').forEach(button => { button.tabIndex = -1; });
