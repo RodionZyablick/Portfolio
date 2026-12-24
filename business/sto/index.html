@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>СТО Гайка — приклад сайту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap&subset=cyrillic">
+<style>
+  :root {
+    --bg: #F3F4F1; --ink: #1F2326; --muted: #5E656B; --accent: #F2B705; --accent-ink: #1F2326;
+    --panel: #E3E5E0; --ticket: #2A2F33; --ticket-ink: #F3F4F1;
+    --ticket-accent: #F2B705; --ticket-accent-ink: #1F2326; --gold: #B2946A;
+    --display: "Oswald", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .demo-bar { background: var(--ink); color: var(--bg); font-size: 14px; }
+  .demo-bar .wrap { display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: 10px; }
+  .demo-bar p { margin: 0; max-width: 62ch; }
+  .demo-bar a { background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 6px 14px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 400px); gap: 48px; align-items: center; padding-block: 64px 72px; }
+  .hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 7.2vw, 96px); line-height: .98; letter-spacing: 0; margin: 0 0 20px; overflow-wrap: anywhere; }
+  .tagline { font-size: clamp(19px, 2vw, 23px); color: var(--muted); margin: 0 0 24px; max-width: 34ch; }
+  .proof { display: inline-flex; align-items: baseline; gap: 10px; margin: 0 0 32px; padding: 10px 16px; border: 1.5px solid var(--gold); border-radius: 12px; }
+  .proof strong { font-family: var(--display); font-size: 28px; line-height: 1; }
+  .proof span { color: var(--muted); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; font: 600 17px var(--body); text-decoration: none; border: 2px solid var(--ink); cursor: pointer; }
+  .btn-main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+
+  /* The booking ticket: the one bold element on the page. */
+  .ticket { position: relative; background: var(--ticket); color: var(--ticket-ink); border-radius: 18px; padding: 28px 26px 26px;
+    -webkit-mask: radial-gradient(circle 11px at 0 96px, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 11px at 100% 96px, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 11px at 0 96px, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 11px at 100% 96px, #0000 98%, #000) right / 51% 100% no-repeat; }
+  .ticket::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--gold); border-radius: 13px; opacity: .5; pointer-events: none; }
+  .ticket > * { position: relative; }
+  .ticket-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 68px; border-bottom: 2px dashed color-mix(in srgb, var(--ticket-ink) 35%, transparent); margin: 0 -26px 22px; padding: 0 26px; }
+  .ticket-head h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0; }
+  .ticket-no { font-family: var(--display); font-size: 15px; opacity: .7; white-space: nowrap; }
+  .ticket fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+  .ticket legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chips span { display: block; padding: 8px 14px; border-radius: 999px; font-size: 15px; border: 1.5px solid color-mix(in srgb, var(--ticket-ink) 40%, transparent); line-height: 1.25; }
+  .chips input:checked + span { background: var(--ticket-accent); color: var(--ticket-accent-ink); border-color: var(--ticket-accent); }
+  .chips input:focus-visible + span { outline: 3px solid var(--ticket-accent); outline-offset: 2px; }
+  .chips span small { display: block; font-size: 12px; opacity: .75; }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 15px; font-weight: 600; }
+  .field input { font: 16px var(--body); padding: 11px 12px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--ticket-ink) 40%, transparent); background: transparent; color: inherit; }
+  .ticket .btn-main { width: 100%; margin-top: 6px; background: var(--ticket-accent); color: var(--ticket-accent-ink); border-color: var(--ticket-accent); }
+  .ticket-note { font-size: 13px; opacity: .75; margin: 12px 0 0; }
+  .ticket-error { font-size: 14px; font-weight: 600; margin: 10px 0 0; min-height: 1em; }
+
+  .preview { display: none; }
+  .ticket.done form { display: none; }
+  .ticket.done .preview { display: block; }
+  .bubble { background: #fff; color: #1b1b1b; border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: 15px; line-height: 1.5; box-shadow: 0 6px 18px -8px rgba(0,0,0,.35); white-space: pre-line; }
+  .bubble b { display: block; margin-bottom: 4px; }
+  .tg-from { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+  .tg-from i { width: 34px; height: 34px; border-radius: 50%; background: #2AABEE; display: grid; place-items: center; color: #fff; font-style: normal; }
+  .preview p { font-size: 15px; margin: 14px 0; }
+  .link-btn { background: none; border: 0; color: inherit; font: 600 15px var(--body); text-decoration: underline; cursor: pointer; padding: 0; }
+
+  section.block { padding-block: 56px; border-top: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+  section.block h2 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; margin: 0 0 8px; letter-spacing: 0; }
+  .lead-in { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+  .prices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 4px 56px; }
+  .prices li { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; font-size: 18px; }
+  .prices li::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dotted color-mix(in srgb, var(--gold) 70%, transparent); transform: translateY(-5px); }
+  .prices .price { order: 2; font-family: var(--display); font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+  .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: start; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .hours td { padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+  .hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .hours tr.today td { font-weight: 700; }
+  .address { margin: 24px 0 0; font-size: 18px; }
+  .map { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 16px; background: var(--panel); }
+
+  footer { background: var(--panel); padding-block: 36px 110px; font-size: 15px; color: var(--muted); }
+  footer p { margin: 0 0 8px; max-width: 70ch; }
+
+  .sticky { position: fixed; inset: auto 0 0 0; display: none; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1.5px solid color-mix(in srgb, var(--ink) 15%, transparent); z-index: 5; }
+  .sticky .btn { flex: 1; min-height: 48px; }
+
+  .hero.solo { grid-template-columns: 1fr; padding-block: 96px 104px; }
+  .trap { position: absolute; left: -9999px; }
+  .about { font-size: 19px; max-width: 65ch; margin: 0 0 16px; white-space: pre-line; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 24px; }
+  .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; background: var(--panel); }
+
+  @media (max-width: 860px) {
+    .hero, .hero.solo { grid-template-columns: 1fr; gap: 36px; padding-block: 40px 48px; }
+    .visit { grid-template-columns: 1fr; }
+    .sticky { display: flex; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <div class="wrap">
+    <p>Приклад сайту для вигаданого закладу «СТО Гайка». Назва, адреса й ціни умовні.</p>
+    <a href="../#contact" target="_top">Хочу такий сайт</a>
+  </div>
+</div>
+
+<main class="auto">
+  <style>
+    .auto .a-hero .wrap { max-width: 880px; padding-block: clamp(60px, 8vw, 104px) clamp(36px, 5vw, 56px); }
+    .auto .a-rule { height: 6px; width: 120px; background: var(--accent); border-radius: 3px; margin: 0 0 22px; }
+    .auto .a-hero h1 { font-family: var(--display); font-weight: 600; letter-spacing: 0; font-size: clamp(46px, 8vw, 104px); line-height: .95; margin: 0; text-transform: uppercase; }
+    .auto .a-hero .tagline { color: var(--muted); font-size: clamp(18px, 2vw, 22px); max-width: 42ch; margin: 22px 0 26px; }
+    .auto .a-serv .wrap { padding-block: clamp(44px, 6vw, 72px); }
+    .auto .a-serv h2 { font-family: var(--display); text-transform: uppercase; font-weight: 600; letter-spacing: 0; font-size: clamp(28px, 4vw, 46px); margin: 0 0 26px; }
+    .auto .a-grid.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+    .auto .a-grid.prices li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; background: var(--panel); border-left: 5px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
+    .auto .a-grid.prices li::after { content: none; }
+    .auto .a-grid.prices li > span:first-child { font-size: 18px; font-weight: 700; }
+    .auto .a-grid.prices .price { font-family: var(--display); color: var(--ink); font-size: 21px; }
+    .auto .a-book { background: var(--ink); color: var(--bg); }
+    .auto .a-book .wrap { max-width: 560px; padding-block: clamp(44px, 6vw, 76px); }
+    .auto .a-book .ticket { max-width: 460px; margin: 0 auto; }
+  </style>
+
+  <section class="a-hero">
+    <div class="wrap">
+      <div class="a-rule"></div>
+      <h1>СТО Гайка</h1>
+      <p class="tagline">Ремонт і обслуговування авто в місті Полтава. Запишіться онлайн і приїжджайте у свій час.</p>
+
+      <div class="actions">
+        <a class="btn btn-main" href="#booking">Записатися</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0" target="_blank" rel="noopener">Як дістатися</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-serv">
+    <div class="wrap">
+      <h2>Послуги та ціни</h2>
+      <p class="lead-in">Ціни орієнтовні: у робочій версії тут будуть ваші послуги й ціни.</p>
+      <ul class="prices a-grid"><li><span>Комп&#x27;ютерна діагностика</span><span class="price">від 400 грн</span></li><li><span>Заміна масла та фільтрів</span><span class="price">від 300 грн</span></li><li><span>Ремонт ходової</span><span class="price">від 600 грн</span></li><li><span>Шиномонтаж</span><span class="price">від 500 грн</span></li><li><span>Ремонт гальмівної системи</span><span class="price">від 500 грн</span></li><li><span>Розвал-сходження</span><span class="price">від 450 грн</span></li></ul>
+    </div>
+  </section>
+
+
+
+  <section class="a-book">
+    <div class="wrap"><div class="ticket" id="booking">
+      <div class="ticket-head">
+        <h2>Запис на сервіс</h2>
+        <span class="ticket-no">№ 7384</span>
+      </div>
+      <form novalidate>
+        <fieldset>
+          <legend>Що потрібно</legend>
+          <div class="chips" id="choices"></div>
+        </fieldset>
+        <fieldset>
+          <legend>День</legend>
+          <div class="chips" id="days"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Час</legend>
+          <div class="chips" id="times"></div>
+        </fieldset>
+        <label class="field">Ваше ім'я<input name="client" autocomplete="name"></label>
+        <label class="field">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+
+        <button class="btn btn-main" type="submit">Записатися</button>
+        <label class="trap" aria-hidden="true">Не заповнюйте<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="ticket-error" role="alert"></p>
+        <p class="ticket-note">Демо: заявка нікуди не надсилається.</p>
+      </form>
+      <div class="preview" aria-live="polite">
+        <div class="tg-from"><i>✈</i>Так заявка прийде власнику в Telegram</div>
+        <div class="bubble" id="bubble"></div>
+        <p>У робочій версії сайту кожна заявка одразу приходить вам у Telegram — без дзвінків і пропущених клієнтів.</p>
+        <button class="link-btn" type="button" id="again">Записатися ще раз</button>
+      </div>
+    </div>
+</div>
+  </section>
+
+  <section class="block">
+    <div class="wrap visit">
+      <div>
+        <h2>Як нас знайти</h2>
+        <table class="hours"><tbody><tr data-day="понеділок"><td>Понеділок</td><td>09:00–20:00</td></tr><tr data-day="вівторок"><td>Вівторок</td><td>09:00–20:00</td></tr><tr data-day="середа"><td>Середа</td><td>09:00–20:00</td></tr><tr data-day="четвер"><td>Четвер</td><td>09:00–20:00</td></tr><tr data-day="пʼятниця"><td>Пʼятниця</td><td>09:00–20:00</td></tr><tr data-day="субота"><td>Субота</td><td>10:00–18:00</td></tr><tr data-day="неділя"><td>Неділя</td><td>Зачинено</td></tr></tbody></table>
+        <p class="address">вул. Прикладна, 1, Полтава</p>
+
+
+      </div>
+      <iframe class="map" title="Карта: СТО Гайка" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0&amp;hl=uk&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Приклад роботи: заклад вигаданий, усі дані умовні.</p>
+    <p>Автор макету: Родіон. <a href="../#contact" target="_top">Обговорити робочу версію</a>.</p>
+  </div>
+</footer>
+
+<nav class="sticky" aria-label="Швидкі дії">
+  <a class="btn btn-main" href="#booking">Записатися</a>
+</nav>
+
+<script type="application/json" id="data">{"hours": ["понеділок: 09:00–20:00", "вівторок: 09:00–20:00", "середа: 09:00–20:00", "четвер: 09:00–20:00", "пʼятниця: 09:00–20:00", "субота: 10:00–18:00", "неділя: Зачинено"], "choices": ["Комп'ютерна діагностика", "Заміна масла та фільтрів", "Ремонт ходової", "Шиномонтаж"], "choiceLabel": "Що потрібно"}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById("data").textContent);
+  var dayNames = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п'ятниця", "субота"];
+  var monthNames = ["січ", "лют", "бер", "квіт", "трав", "черв", "лип", "серп", "вер", "жовт", "лист", "груд"];
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    for (var key in attrs) node.setAttribute(key, attrs[key]);
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function chip(group, value, label, sub, checked) {
+    var wrap = el("label");
+    var input = el("input", { type: "radio", name: group, value: value });
+    if (checked) input.checked = true;
+    var span = el("span", {}, label);
+    if (sub) span.appendChild(el("small", {}, sub));
+    wrap.appendChild(input); wrap.appendChild(span);
+    return wrap;
+  }
+  function norm(text) { return (text || "").trim().toLowerCase().replace(/[\u2019\u02bc`]/g, "'"); }
+  function parseHours(text) {
+    var m = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(text || "");
+    if (!m) return null;
+    var open = parseInt(m[1], 10), close = parseInt(m[3], 10);
+    return [open, close > open ? close : 24]; // a place open past midnight takes bookings until the day ends
+  }
+  // Google gives lines like "понеділок: 09:00–18:00" or "неділя: Зачинено".
+  var schedule = {};
+  (data.hours || []).forEach(function (line) {
+    var parts = line.split(/:\s(.+)/);
+    var day = dayNames.indexOf(norm(parts[0]));
+    if (day >= 0) schedule[day] = /зачинено|closed|вихідний/i.test(parts[1] || "") ? "closed" : parseHours(parts[1]);
+  });
+
+  [].forEach.call(document.querySelectorAll(".hours tr"), function (row) {
+    if (norm(row.getAttribute("data-day")) === dayNames[new Date().getDay()]) row.classList.add("today");
+  });
+
+  var ticket = document.getElementById("booking");
+  if (!ticket) return; // a site without the request form
+
+  var choices = document.getElementById("choices");
+  data.choices.forEach(function (c, i) { choices.appendChild(chip("choice", c, c, null, i === 0)); });
+
+  var days = document.getElementById("days");
+  var shown = 0;
+  for (var offset = 0; offset < 14 && shown < 5; offset++) {
+    var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offset);
+    if (schedule[d.getDay()] === "closed") continue;
+    if (offset === 0 && closingHour(d.getDay()) <= new Date().getHours() + 1) continue;
+    var label = offset === 0 ? "Сьогодні" : offset === 1 ? "Завтра" : dayNames[d.getDay()];
+    days.appendChild(chip("day", d.toISOString().slice(0, 10), label, d.getDate() + " " + monthNames[d.getMonth()], shown === 0));
+    shown++;
+  }
+
+  function closingHour(day) { return Array.isArray(schedule[day]) ? schedule[day][1] : 19; }
+  var times = document.getElementById("times");
+  function fillTimes() {
+    var picked = document.querySelector('input[name="day"]:checked');
+    var date = picked ? new Date(picked.value + "T12:00:00") : new Date();
+    var range = schedule[date.getDay()];
+    var open = Array.isArray(range) ? range[0] : 10;
+    if (date.toDateString() === new Date().toDateString()) open = Math.max(open, new Date().getHours() + 1);
+    var close = Array.isArray(range) ? range[1] : 19;
+    times.textContent = "";
+    var count = 0;
+    for (var h = open; h < close && count < 8; h += Math.max(1, Math.ceil((close - open) / 8))) {
+      var t = (h < 10 ? "0" : "") + h + ":00";
+      times.appendChild(chip("time", t, t, null, count === 0));
+      count++;
+    }
+  }
+  days.addEventListener("change", fillTimes);
+  fillTimes();
+
+  var form = ticket.querySelector("form");
+  var error = ticket.querySelector(".ticket-error");
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var client = form.client.value.trim();
+    var phone = form.phone.value.trim();
+    if (!client || phone.replace(/\D/g, "").length < 9) {
+      error.textContent = "Вкажіть ім'я та номер телефону, щоб записатися.";
+      return;
+    }
+    error.textContent = "";
+    var day = document.querySelector('input[name="day"]:checked');
+    var dayLabel = day ? day.nextElementSibling.firstChild.textContent + ", " + day.nextElementSibling.lastChild.textContent : "";
+    var time = document.querySelector('input[name="time"]:checked');
+    var choice = document.querySelector('input[name="choice"]:checked');
+    var when = dayLabel + (time ? ", " + time.value : "");
+    if (data.endpoint) return send({ label: data.choiceLabel, choice: choice ? choice.value : "", when: when,
+                                     client: client, phone: phone, website: form.website.value,
+                                     token: window.turnstile ? turnstile.getResponse() : "" });
+    var bubble = document.getElementById("bubble");
+    bubble.textContent = "";
+    bubble.appendChild(el("b", {}, "🆕 Нова заявка з сайту"));
+    bubble.appendChild(document.createTextNode(
+      data.choiceLabel + ": " + (choice ? choice.value : "—") + "\n" +
+      "Коли: " + when + "\n" +
+      "Клієнт: " + client + "\n" +
+      "Телефон: " + phone));
+    showDone();
+  });
+  function showDone() {
+    ticket.classList.add("done");
+    ticket.scrollIntoView({ block: "nearest" });
+  }
+  function send(request) {
+    var button = form.querySelector("button");
+    button.disabled = true;
+    fetch(data.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) })
+      .then(function (response) { if (!response.ok) throw new Error(response.status); showDone(); })
+      .catch(function () { error.textContent = data.failText; })
+      .then(function () {
+        button.disabled = false;
+        if (window.turnstile) turnstile.reset(); // a check is good for one request only
+      });
+  }
+  document.getElementById("again").addEventListener("click", function () {
+    ticket.classList.remove("done");
+    form.reset();
+    ["choice", "day"].forEach(function (group) {
+      var first = form.querySelector('input[name="' + group + '"]');
+      if (first) first.checked = true;
+    });
+    fillTimes();
+  });
+})();
+</script>
+</body>
+</html>
