@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сайти й боти запису для бізнесу — Родіон</title>
 <meta name="description" content="Сайти з онлайн-записом і Telegram-боти запису для барбершопів, салонів, СТО, стоматологій і кафе. Спершу безкоштовне демо з вашими даними.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сайт із онлайн-записом для вашого закладу">
+<meta property="og:description" content="Сайти й Telegram-боти запису для барбершопів, салонів, СТО, стоматологій і кафе. Спершу безкоштовне демо з вашими даними.">
+<meta property="og:url" content="https://rodionzyablick.github.io/Portfolio/business/">
+<meta property="og:image" content="https://rodionzyablick.github.io/Portfolio/business/shots/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../media/logo.svg">
 <link rel="stylesheet" href="../tokens.css">
 <style>
@@ -36,7 +44,15 @@
   header { border-bottom: 1px solid var(--line) }
 
   .hero { padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 96px) }
-  .hero h1 { font-size: clamp(42px, 6.4vw, 92px); max-width: 14ch }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 80px); max-width: 14ch }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 5vw, 72px); align-items: center }
+  .device { position: relative; margin: 0; justify-self: center; width: min(100%, 290px) }
+  .device .screen { aspect-ratio: 9 / 18.5; border-radius: 36px; border: 10px solid var(--ink); overflow: hidden; background: #17271F; box-shadow: 0 30px 60px -20px rgba(21, 45, 42, .45) }
+  .device img { display: block; width: 100%; height: auto }
+  .ping { position: absolute; left: -70px; bottom: 16%; width: 232px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: 0 18px 40px -12px rgba(21, 45, 42, .35); display: grid; gap: 1px; font-size: 14px; animation: ping .6s 1s both }
+  .ping b { font-size: 14.5px; font-weight: 620 }
+  .ping span { color: var(--sub) }
+  @keyframes ping { from { opacity: 0; transform: translateY(14px) } }
   .hero .lead { margin: 26px 0 34px }
   .actions { display: flex; flex-wrap: wrap; gap: 12px }
   .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; color: var(--sub); font-size: 15px; padding: 0; list-style: none }
@@ -47,7 +63,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px }
   .case { display: flex; flex-direction: column; gap: 14px }
   .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--surface) }
-  .shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .27)); pointer-events: none }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top }
   .shot a { position: absolute; inset: 0; z-index: 1 }
   .case h3 { font-size: 20px; font-weight: 620; letter-spacing: -.02em }
   .case .kind { color: var(--sub); font-size: 15px }
@@ -60,7 +76,9 @@
   .bot li { padding-left: 34px; position: relative; max-width: 46ch }
   .bot li::before { content: ""; position: absolute; left: 0; top: 7px; width: 18px; height: 10px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg) }
   .phone { height: 760px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface) }
-  .phone iframe { width: 100%; height: 100%; border: 0 }
+  .phone { position: relative }
+  .phone iframe, .phone img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: top }
+  .phone .try { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .45) }
 
   .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px }
   .more a { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); transition: border-color .2s, transform .2s }
@@ -96,8 +114,10 @@
     header nav a:not(:last-child) { display: none }
     .bot, .steps, .prices, .more { grid-template-columns: 1fr }
     .phone { height: 700px }
+    .hero-grid { grid-template-columns: 1fr }
+    .device { display: none }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .btn { transition: none } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .btn { transition: none } .ping { animation: none } }
 </style>
 </head>
 <body>
@@ -112,7 +132,8 @@
 
 <main>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <h1>Сайт із онлайн‑записом для вашого закладу</h1>
       <p class="lead">Роблю сайти й Telegram-ботів запису для барбершопів, салонів краси, СТО, стоматологій і кафе. Спершу безкоштовно показую демо з вашою назвою, графіком і цінами. Платите, лише якщо сподобається.</p>
       <div class="actions">
@@ -124,6 +145,11 @@
         <li>Запуск за 1–3 дні</li>
         <li>Заявки приходять у Telegram</li>
       </ul>
+      </div>
+      <figure class="device" aria-hidden="true">
+        <div class="screen"><img src="shots/hero-site.webp" width="780" height="1688" alt="" fetchpriority="high"></div>
+        <div class="ping"><b>🔔 Новий запис</b><span>Стрижка й борода</span><span>Завтра о 15:00 · Максим</span></div>
+      </figure>
     </div>
   </section>
 
@@ -135,27 +161,27 @@
       </div>
       <div class="grid">
         <article class="case">
-          <div class="shot"><iframe src="barber/" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Превʼю: барбершоп"></iframe><a href="barber/" aria-label="Відкрити сайт барбершопу"></a></div>
+          <div class="shot"><img src="shots/barber.webp" width="845" height="528" loading="lazy" alt="Перший екран сайту барбершопу"><a href="barber/" aria-label="Відкрити сайт барбершопу"></a></div>
           <div><h3>Барбершоп Граф</h3><p class="kind">Барбершоп: темний сайт із записом до майстра</p></div>
           <p class="links"><a href="barber/">Сайт</a><a href="barber/bot/">Бот запису</a></p>
         </article>
         <article class="case">
-          <div class="shot"><iframe src="salon/" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Превʼю: салон краси"></iframe><a href="salon/" aria-label="Відкрити сайт салону краси"></a></div>
+          <div class="shot"><img src="shots/salon.webp" width="845" height="528" loading="lazy" alt="Перший екран сайту салону краси"><a href="salon/" aria-label="Відкрити сайт салону краси"></a></div>
           <div><h3>Салон краси Ліра</h3><p class="kind">Салон краси: спокійний сайт із записом на процедуру</p></div>
           <p class="links"><a href="salon/">Сайт</a><a href="salon/bot/">Бот запису</a></p>
         </article>
         <article class="case">
-          <div class="shot"><iframe src="sto/" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Превʼю: СТО"></iframe><a href="sto/" aria-label="Відкрити сайт СТО"></a></div>
+          <div class="shot"><img src="shots/sto.webp" width="845" height="528" loading="lazy" alt="Перший екран сайту СТО"><a href="sto/" aria-label="Відкрити сайт СТО"></a></div>
           <div><h3>СТО Гайка</h3><p class="kind">Автосервіс: послуги з цінами й запис на сервіс</p></div>
           <p class="links"><a href="sto/">Сайт</a><a href="sto/bot/">Бот запису</a></p>
         </article>
         <article class="case">
-          <div class="shot"><iframe src="dental/" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Превʼю: стоматологія"></iframe><a href="dental/" aria-label="Відкрити сайт стоматології"></a></div>
+          <div class="shot"><img src="shots/dental.webp" width="845" height="528" loading="lazy" alt="Перший екран сайту стоматології"><a href="dental/" aria-label="Відкрити сайт стоматології"></a></div>
           <div><h3>Стоматологія Емаль</h3><p class="kind">Клініка: запис до лікаря без дзвінків</p></div>
           <p class="links"><a href="dental/">Сайт</a><a href="dental/bot/">Бот запису</a></p>
         </article>
         <article class="case">
-          <div class="shot"><iframe src="cafe/" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Превʼю: кавʼярня"></iframe><a href="cafe/" aria-label="Відкрити сайт кавʼярні"></a></div>
+          <div class="shot"><img src="shots/cafe.webp" width="845" height="528" loading="lazy" alt="Перший екран сайту кавʼярні"><a href="cafe/" aria-label="Відкрити сайт кавʼярні"></a></div>
           <div><h3>Кавʼярня Пряник</h3><p class="kind">Кафе: меню й бронювання столика</p></div>
           <p class="links"><a href="cafe/">Сайт</a><a href="cafe/bot/">Бот запису</a></p>
         </article>
@@ -173,9 +199,9 @@
           <li>Бот нагадує клієнту про візит, тож менше людей не приходить.</li>
           <li>Вихідні й перерви враховуються, записи з телефону ви додаєте самі, зранку отримуєте список на день.</li>
         </ul>
-        <a class="btn btn-main" href="barber/bot/">Спробувати бота</a>
+        <a class="btn btn-line" href="barber/bot/">Відкрити окремо</a>
       </div>
-      <div class="phone"><iframe src="barber/bot/" loading="lazy" title="Демо бота запису барбершопу"></iframe></div>
+      <div class="phone" id="botbox"><img src="shots/bot.webp" width="840" height="1520" loading="lazy" alt="Чат бота запису: клієнт обирає послугу"><button class="btn btn-main try" type="button" id="trybot">Спробувати тут</button></div>
     </div>
   </section>
 
@@ -251,10 +277,12 @@
 </footer>
 
 <script>
-  // Scale the 1280px-wide live previews to their card width.
-  const fit = () => document.querySelectorAll('.shot').forEach(s => s.style.setProperty('--k', s.clientWidth / 1280));
-  fit();
-  new ResizeObserver(fit).observe(document.body);
+  // The live bot loads only when asked: a whole page is heavy on mobile data.
+  document.getElementById('trybot').addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = 'barber/bot/'; frame.title = 'Демо бота запису барбершопу';
+    document.getElementById('botbox').replaceChildren(frame);
+  });
 </script>
 </body>
 </html>

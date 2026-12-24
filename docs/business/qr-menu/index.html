@@ -52,10 +52,23 @@
   .info b { font-weight: 620 }
   .about { margin-top: 30px; color: var(--muted); font-size: 14px; text-align: center }
   .about a { color: var(--blue) }
+  .scan { display: none }
+  @media (min-width: 1040px) {
+    .scan { display: block; position: fixed; top: 110px; left: max(24px, calc(50% - 280px - 270px)); width: 230px; padding: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); text-align: center; box-shadow: 0 20px 40px -24px rgba(43, 29, 24, .35) }
+    .scan img { display: block; width: 100%; height: auto; image-rendering: pixelated }
+    .scan b { display: block; margin-top: 10px; font: 700 16px Comfortaa, sans-serif }
+    .scan span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted) }
+  }
 </style>
 </head>
 <body>
 <p class="note">Приклад QR-меню для вигаданої кавʼярні. Гість сканує код на столі й бачить це на телефоні. <a href="../#contact">Хочу таке</a></p>
+
+<aside class="scan">
+  <img src="qr.svg" width="41" height="41" alt="QR-код цього меню">
+  <b>Наведіть камеру телефону</b>
+  <span>Так гість відкриває меню зі столу. Для вашого закладу QR друкується на столи й вітрину.</span>
+</aside>
 
 <div class="page">
   <header class="top">
