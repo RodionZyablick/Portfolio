@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Меню — Кавʼярня Пряник (приклад QR-меню)</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap">
+<style>
+  :root { --bg: #FBFAF7; --ink: #2B1D18; --muted: #75655d; --blue: #2F4FA2; --panel: #E8ECF6; --line: #e6e0d8 }
+  * { box-sizing: border-box }
+  html { scroll-padding-top: 130px }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+  h1, h2, h3, p, ul { margin: 0 }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+  .note { background: var(--ink); color: var(--bg); font-size: 13.5px; padding: 9px 18px; text-align: center }
+  .note a { color: #c9d4f2; text-decoration: underline }
+  .page { width: min(560px, 100%); margin-inline: auto; padding: 0 18px 60px }
+
+  .top { padding: 34px 0 18px; text-align: center }
+  .top h1 { font: 700 clamp(30px, 8vw, 40px)/1.05 Comfortaa, sans-serif; letter-spacing: -.02em }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14.5px; color: var(--muted) }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, #3a9d5d) }
+  .status.closed { --dot: #c0563f }
+
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 0 12px; border-bottom: 1px solid var(--line) }
+  .search { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 0 16px 0 42px; font: inherit; color: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2375655d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: 15px 50% }
+  .search:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; scrollbar-width: none }
+  .tabs::-webkit-scrollbar { display: none }
+  .tabs a { flex: none; padding: 8px 15px; border-radius: 999px; background: var(--panel); color: var(--blue); font-weight: 600; font-size: 14.5px; text-decoration: none }
+  .tabs a.on { background: var(--blue); color: #fff }
+
+  section { padding-top: 26px }
+  section h2 { font: 700 22px/1.2 Comfortaa, sans-serif; margin-bottom: 4px }
+  section .hint { color: var(--muted); font-size: 14px; margin-bottom: 6px }
+  .items { list-style: none; padding: 0 }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px dashed var(--line) }
+  .item b { font-weight: 620; font-size: 16.5px }
+  .item .price { font: 700 17px Comfortaa, sans-serif; color: var(--blue); white-space: nowrap; align-self: start }
+  .item p { grid-column: 1; color: var(--muted); font-size: 14.5px }
+  .item .tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; vertical-align: 2px; background: var(--panel); color: var(--blue) }
+  .item.out { opacity: .5 }
+  .item.out .price { color: var(--muted); text-decoration: line-through }
+  .empty { padding: 40px 0; text-align: center; color: var(--muted) }
+
+  .info { margin-top: 34px; padding: 20px; border-radius: 18px; background: var(--panel); display: grid; gap: 6px; font-size: 15px }
+  .info b { font-weight: 620 }
+  .about { margin-top: 30px; color: var(--muted); font-size: 14px; text-align: center }
+  .about a { color: var(--blue) }
+</style>
+</head>
+<body>
+<p class="note">Приклад QR-меню для вигаданої кавʼярні. Гість сканує код на столі й бачить це на телефоні. <a href="../#contact">Хочу таке</a></p>
+
+<div class="page">
+  <header class="top">
+    <h1>Кавʼярня Пряник</h1>
+    <p class="status" id="status">Відкрито</p>
+  </header>
+
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="Знайти в меню" aria-label="Пошук у меню" autocomplete="off">
+    <nav class="tabs" id="tabs" aria-label="Розділи меню"></nav>
+  </div>
+
+  <main id="menu"></main>
+  <p class="empty" id="empty" hidden>Нічого не знайшли. Спробуйте інше слово.</p>
+
+  <aside class="info">
+    <p><b>Wi‑Fi:</b> Pryanyk_guest, пароль на чеку</p>
+    <p><b>Адреса:</b> вул. Прикладна, 1, Полтава</p>
+    <p><b>Графік:</b> пн–пт 08:00–20:00, сб–нд 09:00–21:00</p>
+  </aside>
+  <p class="about">Меню оновлюється без передруку QR-кодів. <a href="../">Інші приклади</a></p>
+</div>
+
+<script>
+// One place to edit the menu: [section, hint, [[name, description, price, tag, outOfStock]]].
+const MENU = [
+  ['Кава', 'Зерно свіжого обсмаження, молоко можна замінити на вівсяне (+15 грн)', [
+    ['Еспресо', '30 мл', 45],
+    ['Американо', '200 мл', 50],
+    ['Капучино', '250 мл, класика з густою пінкою', 65],
+    ['Лате', '350 мл', 70],
+    ['Флет вайт', '200 мл, подвійний еспресо', 72],
+    ['Раф пряний', '300 мл, кориця, мускатний горіх, мед', 85, 'фірмовий'],
+  ]],
+  ['Не кава', '', [
+    ['Какао з маршмелоу', '300 мл', 70],
+    ['Чай листовий', 'Чайник 500 мл: чорний, зелений або трав\u2019яний', 60],
+    ['Матча лате', '300 мл', 90, 'новинка'],
+    ['Лимонад обліпиховий', '400 мл, сезонний', 75],
+  ]],
+  ['Десерти', 'Печемо самі щоранку', [
+    ['Імбирний пряник', 'Той самий, на честь якого назва', 35, 'фірмовий'],
+    ['Чизкейк Нью-Йорк', '130 г', 110],
+    ['Круасан мигдальний', '90 г', 75],
+    ['Брауні', '100 г, без борошна', 80, '', true],
+  ]],
+  ['Сніданки', 'До 12:00', [
+    ['Сирники зі сметаною', '3 шт, ягідний соус', 125],
+    ['Яйце бенедикт', 'Бріош, шпинат, голландез', 145],
+    ['Гранола з йогуртом', 'Сезонні фрукти, мед', 105],
+  ]],
+];
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const menu = document.getElementById('menu'), tabs = document.getElementById('tabs');
+MENU.forEach(([title, hint, items], i) => {
+  const id = 's' + i, sec = el('section'); sec.id = id;
+  sec.append(el('h2', '', title));
+  if (hint) sec.append(el('p', 'hint', hint));
+  const ul = el('ul', 'items');
+  for (const [name, desc, price, tag, out] of items) {
+    const li = el('li', 'item' + (out ? ' out' : ''));
+    const b = el('b', '', name);
+    if (tag) b.append(el('span', 'tag', tag));
+    if (out) b.append(el('span', 'tag', 'закінчилось'));
+    li.append(b, el('span', 'price', price + ' грн'), el('p', '', desc));
+    li.dataset.text = (name + ' ' + desc + ' ' + (tag || '')).toLowerCase();
+    ul.append(li);
+  }
+  sec.append(ul); menu.append(sec);
+  const a = el('a', '', title); a.href = '#' + id; tabs.append(a);
+});
+
+// Search hides items and empty sections.
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let any = false;
+  menu.querySelectorAll('section').forEach(sec => {
+    let shown = 0;
+    sec.querySelectorAll('.item').forEach(li => { const ok = li.dataset.text.includes(q); li.hidden = !ok; shown += ok; });
+    sec.hidden = !shown; any ||= shown > 0;
+  });
+  document.getElementById('empty').hidden = any;
+});
+
+// Highlight the section in view.
+const links = [...tabs.children];
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id));
+  const on = links.find(a => a.classList.contains('on'));
+  if (on) tabs.scrollTo({ left: on.offsetLeft - 18, behavior: 'smooth' });
+}), { rootMargin: '-140px 0px -60% 0px' });
+menu.querySelectorAll('section').forEach(s => io.observe(s));
+
+// Open or closed right now: weekdays 08–20, weekends 09–21.
+const now = new Date(), weekend = [0, 6].includes(now.getDay());
+const [from, to] = weekend ? [9, 21] : [8, 20], h = now.getHours() + now.getMinutes() / 60;
+const status = document.getElementById('status');
+if (h >= from && h < to) status.textContent = `Відкрито до ${to}:00`;
+else {
+  const next = h < from ? from : ([0, 6].includes((now.getDay() + 1) % 7) ? 9 : 8);
+  status.classList.add('closed');
+  status.textContent = `Зачинено, відкриємось о ${String(next).padStart(2, '0')}:00`;
+}
+</script>
+</body>
+</html>

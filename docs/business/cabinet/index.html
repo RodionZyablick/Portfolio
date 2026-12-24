@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Що бачить власник — приклад бота запису</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap">
+<style>
+  :root { --bg: #17271F; --cream: #EDE6D6; --gold: #C9A45C; --soft: rgba(237, 230, 214, .72) }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--cream); font: 16px/1.5 Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+  h1, h2, p, ul { margin: 0 }
+  a { color: inherit }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+  .note { background: var(--cream); color: var(--bg); font-size: 13.5px; padding: 9px 18px; text-align: center }
+  .note a { font-weight: 600 }
+  .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(40px, 7vw, 90px) }
+  h1 { font: 600 clamp(32px, 4.4vw, 54px)/1.05 Unbounded, sans-serif; letter-spacing: -.03em }
+  .lead { color: var(--soft); font-size: clamp(17px, 1.6vw, 19px); margin: 20px 0 26px; max-width: 46ch }
+  .points { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 46ch }
+  .points li { padding-left: 26px; position: relative }
+  .points li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 1.5px; background: var(--gold) }
+  .points b { color: var(--cream) }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px }
+  .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none }
+  .btn-main { background: var(--gold); color: var(--bg) }
+  .btn-line { border: 1px solid rgba(237, 230, 214, .35) }
+
+  /* phone with a Telegram-like chat */
+  .phone { height: min(720px, calc(100vh - 90px)); min-height: 560px; border-radius: 34px; border: 10px solid #0d1712; background: #dfe6da; display: flex; flex-direction: column; overflow: hidden; color: #1d1d1d; box-shadow: 0 30px 60px rgba(0,0,0,.35) }
+  .tg-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border-bottom: 1px solid #e3e3e3 }
+  .ava { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--gold); display: grid; place-items: center; font: 600 14px Unbounded, sans-serif }
+  .tg-head b { display: block; font-size: 15.5px }
+  .tg-head span { font-size: 13px; color: #7d8a85 }
+  .chat { flex: 1; overflow-y: auto; padding: 14px 10px; display: flex; flex-direction: column; gap: 8px }
+  .msg { max-width: 86%; display: flex; flex-direction: column; gap: 4px }
+  .msg .bubble { padding: 8px 11px; border-radius: 14px; white-space: pre-line; font-size: 14.5px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,.08) }
+  .bot { align-self: flex-start }
+  .bot .bubble { background: #fff; border-bottom-left-radius: 4px }
+  .me { align-self: flex-end }
+  .me .bubble { background: #e3f7d0; border-bottom-right-radius: 4px }
+  .sys { align-self: center; font-size: 12.5px; color: #55625d; background: rgba(255,255,255,.6); padding: 3px 10px; border-radius: 999px; text-align: center; max-width: 92% }
+  .kb { display: grid; gap: 4px }
+  .kb .row { display: flex; gap: 4px }
+  .kb button { flex: 1; min-height: 36px; border: 0; border-radius: 9px; background: rgba(23, 39, 31, .55); color: #fff; font: 500 13.5px Onest, sans-serif; padding: 6px 8px; cursor: pointer }
+  .kb button:hover { background: rgba(23, 39, 31, .75) }
+  .kb button:disabled { opacity: .45; cursor: default }
+  .cmds { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #f4f5f3; border-top: 1px solid #e3e3e3; scrollbar-width: none }
+  .cmds::-webkit-scrollbar { display: none }
+  .cmds button { flex: none; border: 1px solid #cfd6d2; background: #fff; border-radius: 999px; padding: 7px 12px; font: 500 13.5px Onest, sans-serif; color: #1f3a2e; cursor: pointer }
+  .cmds button:hover { border-color: #1f3a2e }
+  .input { display: flex; gap: 8px; padding: 8px 10px 10px; background: #f4f5f3 }
+  .input input { flex: 1; min-width: 0; height: 40px; border: 1px solid #d5dbd7; border-radius: 20px; padding: 0 14px; font: 15px Onest, sans-serif; background: #fff }
+  .input button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #2f8f5b; color: #fff; font-size: 18px; cursor: pointer }
+  .input input:disabled, .input button:disabled { opacity: .5 }
+
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr } .phone { height: 680px } }
+</style>
+</head>
+<body>
+<p class="note">Приклад: вигаданий барбершоп, записи не справжні. <a href="../#contact">Хочу такого бота</a></p>
+
+<div class="wrap">
+  <div>
+    <h1>Що бачить власник</h1>
+    <p class="lead">Клієнти записуються через бота, а ви керуєте всім із того самого Telegram. Окремий застосунок чи кабінет не потрібен. Натискайте кнопки під чатом: так це працює в справжньому боті.</p>
+    <ul class="points">
+      <li><b>Щоранку</b> бот надсилає список записів на день.</li>
+      <li><b>Новий запис</b> приходить одразу, з кнопками «Скасувати» й «Заблокувати».</li>
+      <li><b>Клієнт подзвонив?</b> Записуєте його через того ж бота, і час зникає з вільних.</li>
+      <li><b>Вихідний чи свято</b> закриваєте однією командою. Клієнт, якому скасували запис, отримує повідомлення.</li>
+    </ul>
+    <div class="links">
+      <a class="btn btn-main" href="../barber/bot/">Подивитися бік клієнта</a>
+      <a class="btn btn-line" href="../">Усі приклади</a>
+    </div>
+  </div>
+
+  <div class="phone" aria-label="Демо чату власника з ботом">
+    <div class="tg-head"><div class="ava">БГ</div><div><b>Барбершоп Граф · бот</b><span>бот запису</span></div></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="cmds" id="cmds"></div>
+    <form class="input" id="form">
+      <input id="text" placeholder="Команди — кнопками вище" aria-label="Повідомлення боту" disabled autocomplete="off">
+      <button id="send" disabled aria-label="Надіслати">➤</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SERVICES = [['Чоловіча стрижка', 'від 350 грн'], ['Стрижка й борода', 'від 550 грн'], ['Моделювання бороди', 'від 250 грн'],
+                  ['Дитяча стрижка', 'від 300 грн'], ['Камуфляж сивини', 'від 300 грн'], ['Гоління небезпечною бритвою', 'від 350 грн']];
+const HOURS = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+const DAYS = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
+const MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+const CLIENTS = [['Максим', '093 000 45 67'], ['Артем', '067 000 98 10'], ['Влад', '050 000 33 21'], ['Сергій', '097 000 72 05']];
+
+const date = d => { const x = new Date(); x.setDate(x.getDate() + d); return x; };
+const dayLabel = d => { const x = date(d); const name = d === 0 ? 'Сьогодні' : d === 1 ? 'Завтра' : DAYS[x.getDay()][0].toUpperCase() + DAYS[x.getDay()].slice(1); return `${name}, ${x.getDate()} ${MONTHS[x.getMonth()]}`; };
+const when = (b, inline) => { const s = `${dayLabel(b.day)} о ${b.time}`; return inline ? s[0].toLowerCase() + s.slice(1) : s; };
+const ddmm = d => { const x = date(d); return `${String(x.getDate()).padStart(2, '0')}.${String(x.getMonth() + 1).padStart(2, '0')}`; };
+
+let nextId = 1, clientTurn = 0, session = null, offDay = null;
+const book = (day, time, service, name, phone, client = true) => ({ id: nextId++, day, time, service, name, phone, client, blocked: false });
+const bookings = [book(0, '10:00', 'Чоловіча стрижка', 'Андрій', '050 000 11 22'), book(0, '12:00', 'Моделювання бороди', 'Ігор', '066 000 40 18', false),
+                  book(0, '15:00', 'Стрижка й борода', 'Денис', '073 000 56 90'), book(0, '18:00', 'Дитяча стрижка', 'Олена', '095 000 27 31'),
+                  book(1, '11:00', 'Чоловіча стрижка', 'Роман', '068 000 13 44')];
+
+const chat = document.getElementById('chat');
+const scroll = () => requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; });
+function say(from, text, keyboard) {
+  const box = document.createElement('div');
+  if (from === 'sys') { box.className = 'sys'; box.textContent = text; chat.append(box); scroll(); return box; }
+  box.className = 'msg ' + from;
+  const bubble = document.createElement('div'); bubble.className = 'bubble';
+  box.append(bubble); chat.append(box);
+  edit(box, text, keyboard); return box;
+}
+function edit(box, text, keyboard = []) {
+  box.querySelector('.bubble').textContent = text;
+  box.querySelector('.kb')?.remove();
+  if (keyboard.length) {
+    const kb = document.createElement('div'); kb.className = 'kb';
+    for (const row of keyboard) {
+      const r = document.createElement('div'); r.className = 'row';
+      for (const [label, act] of row) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => act(box); r.append(b); }
+      kb.append(r);
+    }
+    box.append(kb);
+  }
+  scroll();
+}
+
+function dayText(d) {
+  const rows = bookings.filter(b => b.day === d).sort((a, b) => a.time.localeCompare(b.time));
+  if (!rows.length) return `📅 ${dayLabel(d)}: записів немає.`;
+  return [`📅 ${dayLabel(d)}:`, ...rows.map(b => `${b.time} ${b.service} — ${b.name || 'без імені'}, ${b.phone}`)].join('\n');
+}
+const cancelBtn = b => ['❌ Скасувати запис', box => cancel(box, b)];
+function cancel(box, b) {
+  const i = bookings.indexOf(b);
+  if (i < 0) return edit(box, 'Цей запис уже скасовано.');
+  bookings.splice(i, 1);
+  edit(box, `Скасовано: ${b.service}, ${when(b, true)}, ${b.name} ${b.phone}`);
+  if (b.client) say('sys', `Клієнт отримав: «На жаль, ваш запис (${b.service}, ${when(b, true)}) скасовано закладом.»`);
+}
+function block(b) {
+  b.blocked = true;
+  say('bot', `🚫 ${b.name}, ${b.phone} більше не запишеться через бота.`, [[['Розблокувати', box => { b.blocked = false; edit(box, 'Клієнта розблоковано.'); }]]]);
+  if (bookings.includes(b)) say('bot', `Його запис ще діє: ${b.service}\n${when(b)}`, [[cancelBtn(b)]]);
+}
+const free = d => HOURS.filter(t => !bookings.some(b => b.day === d && b.time === t) && (d > 0 || +t.slice(0, 2) > new Date().getHours()));
+
+function clientBooks() {
+  const [name, phone] = CLIENTS[clientTurn++ % CLIENTS.length];
+  const day = free(1).length ? 1 : 2, time = free(day)[Math.floor(free(day).length / 2)];
+  if (!time) return say('sys', 'Вільного часу на найближчі дні немає.');
+  const b = book(day, time, SERVICES[clientTurn % SERVICES.length][0], name, phone);
+  bookings.push(b);
+  say('sys', `${name} записався через бота`);
+  say('bot', `🔔 Новий запис\n${b.service}\n${when(b)}\nКлієнт: ${name}, ${phone}\n✔ Номер підтверджено Telegram`, [[cancelBtn(b)], [['🚫 Заблокувати клієнта', () => block(b)]]]);
+}
+
+// Owner books a client who called: the same flow as a client, the phone is typed at the end.
+function startBooking() {
+  say('me', '/start');
+  say('bot', 'Вітаю! Це бот запису: Барбершоп Граф 👋\nОберіть послугу:', SERVICES.map(([n, p], i) => [[`${n} · ${p}`, box => pickDay(box, i)]]));
+}
+function pickDay(box, s) {
+  const days = [0, 1, 2].filter(d => d !== offDay && free(d).length);
+  edit(box, `${SERVICES[s][0]}\nКоли вам зручно?`, days.map(d => [[dayLabel(d), box => pickTime(box, s, d)]]));
+}
+function pickTime(box, s, d) {
+  const slots = free(d), rows = [];
+  for (let i = 0; i < slots.length; i += 4) rows.push(slots.slice(i, i + 4).map(t => [t, box => askPhone(box, s, d, t)]));
+  edit(box, `${SERVICES[s][0]}\n${dayLabel(d)}. Оберіть час:`, rows);
+}
+function askPhone(box, s, d, t) {
+  edit(box, `${SERVICES[s][0]}\n${when({ day: d, time: t })}`);
+  say('bot', "Напишіть номер і ім'я клієнта, наприклад: 050 111 22 33 Олена");
+  session = { s, d, t };
+  input.disabled = send.disabled = false; input.value = '050 000 12 34 Олег'; input.focus(); input.select();
+}
+const input = document.getElementById('text'), send = document.getElementById('send');
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!session || !text) return;
+  say('me', text);
+  const digits = text.replace(/\D/g, '');
+  if (digits.length < 10) return say('bot', 'Не схоже на номер телефону. Напишіть його так: 050 111 22 33');
+  const phone = (text.match(/[+\d][\d\s()-]{8,}\d/) || [text])[0].trim(), name = text.replace(phone, '').trim();
+  const b = book(session.d, session.t, SERVICES[session.s][0], name, phone, false);
+  bookings.push(b); session = null;
+  input.value = ''; input.disabled = send.disabled = true;
+  say('bot', `✅ Записано: ${name || 'без імені'}, ${phone}\n${b.service}\n${when(b)}`, [[cancelBtn(b)]]);
+});
+
+function toggleOff() {
+  const d = 3, label = dayLabel(d);
+  if (offDay === d) { offDay = null; say('me', `/on ${ddmm(d)}`); say('bot', `${label} знову робочий за звичайним графіком.`); }
+  else { offDay = d; say('me', `/off ${ddmm(d)}`); say('bot', `Готово: ${label} — вихідний, на цей день ніхто не запишеться.`); }
+  renderCmds();
+}
+
+const cmds = document.getElementById('cmds');
+function renderCmds() {
+  cmds.replaceChildren();
+  for (const [label, act] of [['/today', () => { say('me', '/today'); say('bot', dayText(0)); }],
+                              ['/tomorrow', () => { say('me', '/tomorrow'); say('bot', dayText(1)); }],
+                              ['Записати клієнта, що подзвонив', startBooking],
+                              [offDay === 3 ? `/on ${ddmm(3)}` : `/off ${ddmm(3)}`, toggleOff],
+                              ['Імітувати запис клієнта', clientBooks]]) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = act; cmds.append(b);
+  }
+}
+renderCmds();
+say('sys', 'Щоранку о 09:00');
+say('bot', dayText(0));
+setTimeout(clientBooks, 1800);
+</script>
+</body>
+</html>
