@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Редизайн до й після — приклад</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--display); -webkit-font-smoothing: antialiased }
+  h1, h2, p, ul { margin: 0 }
+  h1, h2 { letter-spacing: -.05em; line-height: 1.05; font-weight: 660; text-wrap: balance }
+  a { color: inherit }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+  .wrap { width: min(1180px, 100% - var(--gutter) * 2); margin-inline: auto }
+  .note { background: var(--ink); color: var(--paper); font-size: 14px; padding: 9px 18px; text-align: center }
+  .note a { text-decoration: underline }
+  header { padding-block: clamp(44px, 7vw, 90px) 28px }
+  h1 { font-size: clamp(38px, 5.4vw, 72px); max-width: 16ch }
+  .lead { color: var(--sub); font-size: clamp(17px, 1.6vw, 20px); margin-top: 20px; max-width: 58ch }
+
+  .compare { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); --x: 50% }
+  .compare iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .8)); pointer-events: none }
+  .compare .before { clip-path: inset(0 0 0 var(--x)); z-index: 1 }
+  .compare .line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: #fff; z-index: 2; box-shadow: 0 0 0 1px rgba(0,0,0,.15) }
+  .compare .line::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 20px; box-shadow: 0 4px 14px rgba(0,0,0,.25) }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 3; cursor: ew-resize; margin: 0 }
+  .tag { position: absolute; bottom: 14px; z-index: 2; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--ink); color: var(--paper) }
+  .tag.b { right: 14px } .tag.a { left: 14px; background: var(--accent) }
+  .hint { color: var(--sub); font-size: 15px; margin-top: 12px }
+
+  section { padding-block: clamp(56px, 8vw, 100px) }
+  section + section { border-top: 1px solid var(--line) }
+  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: clamp(24px, 5vw, 64px); justify-content: center; margin-top: 36px }
+  .phones figure { margin: 0 }
+  .phones .screen { height: 600px; border-radius: 28px; border: 9px solid var(--ink); overflow: hidden; background: #fff }
+  .phones iframe { width: 100%; height: 100%; border: 0 }
+  .phones figcaption { margin-top: 14px; text-align: center; font-weight: 600 }
+  .phones figcaption span { display: block; font-weight: 400; color: var(--sub); font-size: 15px }
+
+  .changes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; margin-top: 36px }
+  .changes li { border-top: 1px solid var(--line); padding-top: 16px }
+  .changes s { color: var(--sub); text-decoration-color: var(--accent) }
+  .changes b { display: block; margin-top: 4px; font-size: 18px }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px }
+  .btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 50px; font-weight: 600; text-decoration: none }
+  .btn-main { background: var(--ink); color: var(--paper) }
+  .btn-line { border: 1px solid var(--line) }
+  @media (max-width: 760px) { .changes { grid-template-columns: 1fr } .phones { grid-template-columns: minmax(0, 300px) } .phones .screen { height: 540px } }
+</style>
+</head>
+<body>
+<p class="note">Приклад: заклад і старий сайт вигадані, але так виглядає чимало справжніх сайтів. <a href="../#contact">Хочу оновити свій</a></p>
+
+<header class="wrap">
+  <h1>Старий сайт проти нового</h1>
+  <p class="lead">Сайт є, але клієнти все одно дзвонять, щоб дізнатися ціну, або йдуть до конкурентів. Перетягніть повзунок: зліва новий сайт, справа старий того самого автосервісу.</p>
+</header>
+
+<div class="wrap">
+  <div class="compare" id="compare">
+    <iframe class="after" src="../sto/" scrolling="no" tabindex="-1" aria-hidden="true" title="Новий сайт"></iframe>
+    <iframe class="before" src="before.html" scrolling="no" tabindex="-1" aria-hidden="true" title="Старий сайт"></iframe>
+    <span class="tag a">Після</span><span class="tag b">До</span>
+    <div class="line"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Порівняння: тягніть вправо, щоб показати більше нового сайту">
+  </div>
+  <p class="hint">Новий сайт можна відкрити повністю: <a href="../sto/">СТО Гайка, після</a>.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Головне — телефон</h2>
+    <p class="lead">Більшість клієнтів шукають сервіс зі смартфона. Старий сайт там дрібний і обрізаний, новий читається одразу й має кнопку запису.</p>
+    <div class="phones">
+      <figure><div class="screen"><iframe src="before.html" loading="lazy" title="Старий сайт на телефоні"></iframe></div><figcaption>До<span>дрібно, обрізано, треба збільшувати</span></figcaption></figure>
+      <figure><div class="screen"><iframe src="../sto/" loading="lazy" title="Новий сайт на телефоні"></iframe></div><figcaption>Після<span>ціни й запис на першому екрані</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Що змінилося</h2>
+    <ul class="changes">
+      <li><s>Сторінка під монітор 2014 року</s><b>Сайт під телефон і будь-який екран</b></li>
+      <li><s>Ціни «договірні» й у PDF</s><b>Ціни текстом, одразу видно</b></li>
+      <li><s>«Для запису телефонуйте»</s><b>Онлайн-запис, заявка приходить у Telegram</b></li>
+      <li><s>Номер просто текстом</s><b>Кнопка «Подзвонити» в один дотик</b></li>
+      <li><s>Довгий текст «про нас»</s><b>Коротко: що робите, скільки коштує, де ви</b></li>
+      <li><s>Немає карти й графіка поруч</s><b>Графік, адреса й карта внизу кожної сторінки</b></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-main" href="../#contact">Покажіть мій сайт після</a>
+      <a class="btn btn-line" href="../">Усі приклади</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.getElementById('compare'), range = box.querySelector('input');
+  const fit = () => box.style.setProperty('--k', box.clientWidth / 1280);
+  range.addEventListener('input', () => box.style.setProperty('--x', range.value + '%'));
+  fit(); new ResizeObserver(fit).observe(box);
+</script>
+</body>
+</html>
